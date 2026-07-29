@@ -27,6 +27,8 @@ import NewMembersHub from "./pages/NewMembersHub";
 import PublicAttendancePortal from "./pages/PublicAttendancePortal";
 import VerificationPanel from "./pages/VerificationPanel";
 import AttendanceQrGenerator from "./pages/AttendanceQrGenerator";
+import RewardPage from "./pages/reward";
+import PasskeyManager from "./pages/PasskeyManager";
 import "./App.css";
 import { baseApi } from "./utils/shared";
 
@@ -94,6 +96,8 @@ function DashboardLayout({ children, onSignOut }) {
             newbee: "/newbies",
             database: "/database",
             profilePage: "/me",
+            rewardPage:"/rewards",
+            passkey:"/PasskeyManager",
             aboutPage: "/about",
           };
 
@@ -372,6 +376,14 @@ export default function App() {
             }
           />
           <Route
+            path="/rewards"
+            element={
+              <ProtectedRoute>
+                <RewardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/attendaceReport"
             element={
               <ProtectedRoute>
@@ -408,6 +420,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <SessionManagementPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/PasskeyManager"
+            element={
+              <ProtectedRoute>
+                <PasskeyManager />
               </ProtectedRoute>
             }
           />

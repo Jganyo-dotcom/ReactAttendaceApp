@@ -172,11 +172,12 @@ export default function ResponsiveMenu({
                 🗄️ Database Archive
               </button>
               <button
-                onClick={() => onNavigate("rewardID")}
+                onClick={() => onNavigate("rewardPage")}
                 className="btn-secondary"
               >
                 🗄️ Reward Record
               </button>
+              
             </div>
           </div>
 
@@ -198,10 +199,10 @@ export default function ResponsiveMenu({
                 👤 Account Profile
               </button>
               <button
-                onClick={() => onNavigate("aboutPage")}
+                onClick={() => onNavigate("passkey")}
                 className="btn-secondary"
               >
-                ℹ️ About Platform
+                ℹ️ code Manager
               </button>
             </div>
           </div>
