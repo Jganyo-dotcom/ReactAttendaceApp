@@ -55,11 +55,12 @@ export default function SessionManagementPage() {
 
       if (!response.ok)
         throw new Error(data.message || "Failed to sync status");
-
       if (data.isOpened) {
+        const title = data.title
+        alert(`🎉 Success: Session ${title} is now open and taking logs.`);
         setIsSessionActive(true);
         setSessionId(data.id);
-        setSessionName(data.title || "");
+        setSessionName(title || "");
       } else {
         setIsSessionActive(false);
         setSessionId(null);
@@ -230,7 +231,7 @@ export default function SessionManagementPage() {
    * 6. GET: Find any existing valid access code
    */
   const displayAccessCode = async () => {
-    triggerLoader(true, "Finding existing code...");
+    // triggerLoader(true, "Finding existing code...");
     try {
       const response = await fetch(`${baseApi}api/admin/get-existing-code`, {
         method: "GET",
