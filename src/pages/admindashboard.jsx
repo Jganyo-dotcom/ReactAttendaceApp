@@ -1,0 +1,262 @@
+import React, { useState } from "react";
+import Footer from "../components/footer";
+import toast from "react-hot-toast";
+import { baseApi } from "../utils/shared";
+import "../styles/admindashbaord.css";
+
+const DEPARTMENTS = [
+  { value: "Counselling", label: "Counselling" },
+  { value: "Prayer", label: "Prayer" },
+  { value: "Divine Ex", label: "Divine Ex" },
+  { value: "Ushering", label: "Ushering" },
+  { value: "Technical", label: "Technical" },
+  { value: "Welfare", label: "Welfare" },
+  { value: "Media", label: "Media" },
+  { value: "Music", label: "Music" },
+  { value: "Outreach", label: "Outreach" },
+  { value: "School of the word", label: "School of The Word" },
+  { value: "Protocol", label: "Protocol" },
+  { value: "Instrumentalist", label: "Instrumentalist" },
+  { value: "DODept", label: "Digital Operations Department" },
+];
+
+const LEVELS = [
+  { value: "L 100", label: "L 100" },
+  { value: "L 200", label: "L 200" },
+  { value: "L 300", label: "L 300" },
+  { value: "L 400", label: "L 400" },
+  { value: "5th year", label: "5th year" },
+  { value: "6th year", label: "6th year" },
+  { value: "Masters", label: "Masters" },
+];
+
+export default function MainDashboard() {
+  const savedUserString = localStorage.getItem("user");
+  const user = savedUserString ? JSON.parse(savedUserString) : null;
+  const token =
+    localStorage.getItem("token") || sessionStorage.getItem("token");
+
+  const [formData, setFormData] = useState({
+    name: "",
+    department: "",
+    gender: "",
+    visaLevel: "",
+    contact: "",
+    isNewMember: false,
+  });
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const capitalise = (str) => {
+    if (!str) return "";
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  };
+
+  const handleInputChange = (e) => {
+    const { id, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: type === "checkbox" ? checked : value,
+    }));
+  };
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setIsProcessing(true);
+
+    const person = {
+      name: capitalise(formData.name),
+      department: capitalise(formData.department),
+      gender: formData.gender,
+      isNewMember: formData.isNewMember,
+    };
+
+    const contact = formData.contact.trim();
+    if (contact.length > 0) {
+      person.contact = contact;
+    }
+
+    if (user?.org !== "Teens") {
+      person.level = formData.visaLevel;
+    }
+
+    try {
+      const res = await fetch(`${baseApi}api/create-person`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(person),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data.message || data.error || "Failed to create person");
+        return;
+      }
+
+      toast.success(data.message || "Person created successfully!");
+      setFormData({
+        name: "",
+        department: "",
+        gender: "",
+        visaLevel: "",
+        contact: "",
+        isNewMember: false,
+      });
+    } catch (err) {
+      console.error("Network handling execution issue:", err);
+      toast.error("Network error!");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  return (
+    <div className="dashboard-view-wrapper">
+      <div className="dashboard-inner-scaffold">
+        <main className="dashboard-grid-container">
+          <section>
+            <h2>➕ Create Person</h2>
+
+            <form onSubmit={handleFormSubmit} className="form-card">
+              {formData.isNewMember && (
+                <div id="newMemberBanner" className="new-member-banner">
+                  ✨ Welcome! This person is marked as a New Member.
+                </div>
+              )}
+
+              <div className="form-group">
+                <input
+                  type="text"
+                  id="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  placeholder="Full Name"
+                  required
+                  disabled={isProcessing}
+                />
+              </div>
+
+              <div className="form-group">
+                <select
+                  id="department"
+                  value={formData.department}
+                  onChange={handleInputChange}
+                  required
+                  disabled={isProcessing}
+                >
+                  <option value="">-- Department --</option>
+                  {DEPARTMENTS.map((dept) => (
+                    <option key={dept.value} value={dept.value}>
+                      {dept.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="form-group">
+                <select
+                  id="gender"
+                  value={formData.gender}
+                  onChange={handleInputChange}
+                  required
+                  disabled={isProcessing}
+                >
+                  <option value="">-- Gender --</option>
+                  <option value="F">Female</option>
+                  <option value="M">Male</option>
+                </select>
+              </div>
+
+              {user?.org !== "Teens" && (
+                <div className="form-group">
+                  <select
+                    id="visaLevel"
+                    value={formData.visaLevel}
+                    onChange={handleInputChange}
+                    required
+                    disabled={isProcessing}
+                  >
+                    <option value="">-- Level --</option>
+                    {LEVELS.map((lvl) => (
+                      <option key={lvl.value} value={lvl.value}>
+                        {lvl.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              <div className="form-group">
+                <input
+                  type="text"
+                  id="contact"
+                  value={formData.contact}
+                  onChange={handleInputChange}
+                  placeholder="Contact"
+                  disabled={isProcessing}
+                />
+              </div>
+
+              <div className="form-group toggle-container">
+                <label className="switch">
+                  <input
+                    type="checkbox"
+                    id="isNewMember"
+                    checked={formData.isNewMember}
+                    onChange={handleInputChange}
+                    disabled={isProcessing}
+                  />
+                  <span className="slider round"></span>
+                </label>
+                <span className="toggle-label">Is this a new member?</span>
+              </div>
+
+              <button
+                type="submit"
+                className="btn-primary btn-with-loader"
+                disabled={isProcessing}
+              >
+                {isProcessing ? (
+                  <span className="btn-loader-content">
+                    <svg
+                      className="btn-spinner-icon"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      {/* High-contrast base track ring */}
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="rgba(0, 0, 0, 0.3)"
+                        strokeWidth="3.5"
+                      />
+                      {/* Bright spinning active segment */}
+                      <path
+                        d="M12 3a9 9 0 0 1 9 9"
+                        stroke="#ffffff"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span>Creating Person...</span>
+                  </span>
+                ) : (
+                  "Create Person"
+                )}
+              </button>
+            </form>
+          </section>
+        </main>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}

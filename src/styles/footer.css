@@ -1,0 +1,341 @@
+/* ==========================================================================
+   0. GLOBAL GLOBAL VARIABLE ECOSYSTEM (Tied to your useEffect)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ☀️ Light Mode Configurations */
+.light-theme {
+  --footer-bg: #f8fafc;
+  --footer-border: rgba(15, 23, 42, 0.06);
+  --footer-text-brand: #0f172a;
+  --footer-text-heading: #334155;
+  --footer-text-pitch: #475569;
+  --footer-text-link: #64748b;
+  --footer-text-link-hover: #0f172a;
+  --footer-copyright-color: #94a3b8;
+  --footer-signature-color: #64748b;
+  --signature-gradient: linear-gradient(135deg, #4f46e5, #6366f1, #06b6d4);
+
+  /* Status Beacon Variables */
+  --beacon-bg-container: rgba(16, 185, 129, 0.08);
+  --beacon-border-container: rgba(16, 185, 129, 0.2);
+  --beacon-text: #059669;
+}
+
+/* 🌙 Dark Mode Configurations */
+.dark-theme {
+  --footer-bg: #05070f;
+  --footer-border: rgba(255, 255, 255, 0.04);
+  --footer-text-brand: #ffffff;
+  --footer-text-heading: #f1f5f9;
+  --footer-text-pitch: #94a3b8;
+  --footer-text-link: #64748b;
+  --footer-text-link-hover: #ffffff;
+  --footer-copyright-color: #475569;
+  --footer-signature-color: #64748b;
+  --signature-gradient: linear-gradient(135deg, #6366f1, #a5b4fc, #22d3ee);
+
+  /* Status Beacon Variables */
+  --beacon-bg-container: rgba(16, 185, 129, 0.06);
+  --beacon-border-container: rgba(16, 185, 129, 0.15);
+  --beacon-text: #34d399;
+}
+
+/* ==========================================================================
+   1. STRUCTURAL SITE LAYOUT OVERHAULS
+   ========================================================================== */
+.site-layout-footer {
+  width: 100%;
+  background-color: var(--footer-bg); /* 🔄 Dynamic Theme Hook */
+  border-top: 1px solid var(--footer-border); /* 🔄 Dynamic Theme Hook */
+  padding: 64px 0 32px 0;
+  margin-top: auto; /* Pins to floor naturally inside standard flex bodies */
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth);
+}
+
+.footer-max-bound {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Advanced Translucent Backdrop Glass Filter */
+.footer-blur-container {
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* ==========================================================================
+   2. SITEMAP FLEXIBLE RESPONSIVE ENGINE
+   ========================================================================== */
+.footer-sitemap-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--footer-border); /* 🔄 Dynamic Theme Hook */
+  text-align: left; /* Forces uniform left alignment baseline */
+  transition: border-color 0.3s var(--transition-smooth);
+}
+
+/* Tablet Layout Expansion */
+@media (min-width: 640px) {
+  .footer-sitemap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Wide Screen Expansion */
+@media (min-width: 1024px) {
+  .footer-sitemap-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Brand column has double weight */
+    gap: 32px;
+  }
+}
+
+/* Brand Identity Styling Columns */
+.footer-brand-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start; /* Corrected to left-align the brand identity block */
+}
+
+.footer-logo-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-start; /* Aligns child nodes strictly to the left */
+}
+
+.footer-brand-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.footer-brand-svg .footer-outer-ring {
+  transform-origin: center;
+  animation: slowFooterRotate 32s linear infinite;
+}
+
+@keyframes slowFooterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-brand-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--footer-text-brand); /* 🔄 Dynamic Theme Hook */
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.footer-brand-pitch {
+  font-size: 0.8rem;
+  color: var(--footer-text-pitch); /* 🔄 Dynamic Theme Hook */
+  line-height: 1.6;
+  max-width: 280px;
+  text-align: left; /* Left-aligns paragraph pitch details */
+  transition: color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   3. NAVIGATION LISTS & LINK DECORATIONS
+   ========================================================================== */
+.footer-link-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start; /* Ensures vertical lists build from the left edge */
+}
+
+.footer-column-heading {
+  font-size: 0.725rem;
+  font-weight: 600;
+  color: var(--footer-text-heading); /* 🔄 Dynamic Theme Hook */
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: left;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.footer-link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link-list li {
+  padding: 0;
+  margin: 0;
+}
+
+/* Premium micro-link interactions from Auth design language */
+.footer-link-hover {
+  position: relative;
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--footer-text-link); /* 🔄 Dynamic Theme Hook */
+  text-decoration: none;
+  transition: color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+}
+
+.footer-link-hover:hover {
+  color: var(--footer-text-link-hover); /* 🔄 Dynamic Theme Hook */
+}
+
+.footer-link-hover::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1.2px;
+  bottom: -3px;
+  left: 0;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.footer-link-hover:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   4. METRIC BASELINES & TELEMETRY BEACONS
+   ========================================================================== */
+.footer-meta-baseline {
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start; /* Aligns telemetry blocks cleanly on smaller viewports */
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .footer-meta-baseline {
+    flex-direction: row;
+    align-items: center; /* Centers items vertically when standard flex row is active */
+  }
+}
+
+.footer-telemetry-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Changed from center to left alignment configuration */
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .footer-telemetry-cluster {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.footer-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--beacon-bg-container); /* 🔄 Dynamic Theme Hook */
+  border: 1px solid var(--beacon-border-container); /* 🔄 Dynamic Theme Hook */
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start; /* Stabilizes the wrapper box boundaries */
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth);
+}
+
+/* Live Operational Beacon Light Hardware Acceleration */
+.telemetry-beacon {
+  position: relative;
+  display: flex;
+  width: 6px;
+  height: 6px;
+}
+
+.beacon-ping {
+  position: absolute;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #10b981;
+  opacity: 0.65;
+  animation: telemetryPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.beacon-core {
+  position: relative;
+  display: inline-flex;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+}
+
+@keyframes telemetryPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+.footer-status-badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--beacon-text); /* 🔄 Dynamic Theme Hook */
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.footer-copyright {
+  font-size: 0.75rem;
+  color: var(--footer-copyright-color); /* 🔄 Dynamic Theme Hook */
+  margin: 0;
+  text-align: left;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+/* Premium Signature Gradient Configurations */
+.footer-author-signature {
+  font-size: 0.75rem;
+  color: var(--footer-signature-color); /* 🔄 Dynamic Theme Hook */
+  font-weight: 500;
+  text-align: left;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.footer-signature-gradient {
+  background: var(--signature-gradient); /* 🔄 Dynamic Theme Hook */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: inline-block;
+}

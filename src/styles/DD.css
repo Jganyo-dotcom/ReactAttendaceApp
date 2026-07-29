@@ -1,0 +1,350 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Shared System Layout hooks)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-panel-ambient: rgba(241, 245, 249, 0.7);
+  --bg-input: #ffffff;
+  --bg-input-accent: rgba(241, 245, 249, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --border-color-intense: rgba(15, 23, 42, 0.15);
+  --glass-blend: rgba(255, 255, 255, 0.85);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #06b6d4);
+  --btn-primary-text: #ffffff;
+  --spinner-track: rgba(15, 23, 42, 0.05);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #05070f;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: rgba(15, 23, 42, 0.5);
+  --bg-input: #0f172a;
+  --bg-input-accent: rgba(3, 7, 18, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color-intense: rgba(255, 255, 255, 0.12);
+  --glass-blend: rgba(11, 15, 25, 0.65);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
+  --btn-primary-text: #030712;
+  --spinner-track: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   1. MASTER CORE MESH POSITIONING RULES
+   ========================================================================== */
+.stayed-report-container {
+  padding: 32px 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
+}
+
+/* Control Configurations Panel Card Structure */
+.controls-panel-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 32px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.controls-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .controls-form-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.date-picker-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.date-picker-box label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.date-picker-box input[type="date"] {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.date-picker-box input[type="date"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.btn-primary-stayed {
+  padding: 12px 28px;
+  background: var(--brand-gradient);
+  border: none;
+  border-radius: 8px;
+  color: var(--btn-primary-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--transition-smooth);
+  height: 47px;
+}
+
+.btn-primary-stayed:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+}
+
+.stayed-search-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-input-accent);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.stayed-search-input:focus {
+  border-color: #22d3ee;
+  background: var(--bg-input);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+}
+
+/* ==========================================================================
+   2. PRODUCTION DATA MATRIX ARCHITECTURE
+   ========================================================================== */
+.stayed-table-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.table-responsive-scroller {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+}
+
+.modern-telemetry-table {
+  width: 100%;
+  min-width: 650px; /* Prevents column squishing during scroll */
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.modern-telemetry-table th {
+  background: var(--bg-panel-ambient);
+  color: var(--text-primary);
+  padding: 14px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color-intense);
+  text-transform: uppercase;
+  font-size: 0.725rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.modern-telemetry-table td {
+  padding: 14px 16px;
+  color: var(
+    --text-secondary
+  ); /* FIX: Uses theme text color instead of hardcoded white */
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.modern-telemetry-table tbody tr:hover {
+  background-color: var(--border-color);
+}
+
+/* Status pills */
+.status-state-pill {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: rgba(99, 102, 241, 0.12);
+  color: #6366f1;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.status-state-pill.pill-p {
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.status-state-pill.pill-a {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+/* Dynamic theme adjustments for status pills in dark mode */
+.dark-theme .status-state-pill.pill-p {
+  color: #4ade80;
+}
+.dark-theme .status-state-pill.pill-a {
+  color: #f87171;
+}
+
+.org-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--bg-input-accent);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: 1px solid var(--border-color-intense);
+}
+
+/* Empty & Loader states */
+.stayed-empty-prompt-text {
+  text-align: center;
+  padding: 32px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.stayed-empty-placeholder {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.stayed-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 16px;
+}
+
+.stayed-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--spinner-track);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spinStayed 0.75s linear infinite;
+}
+
+@keyframes spinStayed {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   3. MOBILE ACCORDION CARD BREAKDOWN (< 640px)
+   ========================================================================== */
+@media screen and (max-width: 640px) {
+  .modern-telemetry-table {
+    min-width: 100%;
+  }
+
+  .modern-telemetry-table,
+  .modern-telemetry-table thead,
+  .modern-telemetry-table tbody,
+  .modern-telemetry-table th,
+  .modern-telemetry-table td,
+  .modern-telemetry-table tr {
+    display: block;
+  }
+
+  .modern-telemetry-table thead {
+    display: none;
+  }
+
+  .modern-telemetry-table tr {
+    margin-bottom: 16px;
+    background: var(--bg-panel-ambient);
+    border: 1px solid var(--border-color-intense);
+    border-radius: 12px;
+    padding: 8px 12px;
+  }
+
+  .modern-telemetry-table td {
+    text-align: right;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    box-sizing: border-box;
+    white-space: normal;
+    color: var(
+      --text-primary
+    ); /* FIX: Uses primary text variable on mobile cards */
+  }
+
+  .modern-telemetry-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+
+  .modern-telemetry-table td:last-child {
+    border-bottom: none;
+  }
+}

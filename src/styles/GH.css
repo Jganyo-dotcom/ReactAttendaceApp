@@ -1,0 +1,433 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Abstract Global Bindings)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-panel-ambient: rgba(241, 245, 249, 0.7);
+  --bg-input: #ffffff;
+  --bg-input-accent: rgba(241, 245, 249, 0.45);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: rgba(15, 23, 42, 0.06);
+  --border-color-intense: rgba(15, 23, 42, 0.12);
+  --glass-blend: rgba(255, 255, 255, 0.75);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #06b6d4);
+  --btn-primary-text: #ffffff;
+  --spinner-track: rgba(15, 23, 42, 0.05);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #05070f;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: rgba(15, 23, 42, 0.5);
+  --bg-input: #0f172a;
+  --bg-input-accent: rgba(3, 7, 18, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color-intense: rgba(255, 255, 255, 0.12);
+  --glass-blend: rgba(11, 15, 25, 0.65);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
+  --btn-primary-text: #030712;
+  --spinner-track: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   1. MASTER CORE MESH POSITIONING RULES
+   ========================================================================== */
+.comparer-layout-container {
+  padding: 32px 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
+}
+
+/* Controls Input Configurations Panel Card Layout Blueprint */
+.controls-panel-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 32px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  margin-bottom: 28px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+/* Fluid Options Data Inputs Dispersion Matrix */
+.comparer-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 480px) {
+  .comparer-inputs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .comparer-inputs-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.comparer-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comparer-field-group label {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.comparer-field-group input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s var(--transition-smooth),
+    box-shadow 0.2s var(--transition-smooth);
+}
+
+.comparer-field-group input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Dynamic Actions Row Management */
+.comparer-action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (min-width: 768px) {
+  .comparer-action-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.btn-primary-comparer {
+  padding: 12px 28px;
+  background: var(--brand-gradient);
+  border: none;
+  border-radius: 8px;
+  color: var(--btn-primary-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--transition-smooth);
+  height: 46px;
+}
+.btn-primary-comparer:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+}
+
+.comparer-search-box {
+  padding: 12px 16px;
+  background: var(--bg-input-accent);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+@media (min-width: 768px) {
+  .comparer-search-box {
+    max-width: 320px;
+  }
+}
+
+.comparer-search-box:focus {
+  border-color: #22d3ee;
+  background: var(--bg-input);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+}
+
+/* Output Analytics Data Result Card Sheets */
+.comparer-results-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.comparer-results-heading {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+/* ==========================================================================
+   2. PRODUCTION DATA MATRIX ARCHITECTURE
+   ========================================================================== */
+.table-responsive-scroller {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.modern-telemetry-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.modern-telemetry-table th {
+  background: var(--bg-panel-ambient);
+  color: var(--text-primary);
+  padding: 14px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color-intense);
+  text-transform: uppercase;
+  font-size: 0.725rem;
+  letter-spacing: 0.05em;
+}
+
+.modern-telemetry-table td {
+  padding: 14px 16px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modern-telemetry-table tbody tr:hover {
+  background-color: var(--border-color);
+}
+
+/* Conditional Badge States Indicator Modules */
+.comparer-badge {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.comparer-badge.p {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+.comparer-badge.a {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+}
+
+.records-count-meta-tag {
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 24px;
+}
+.records-count-meta-tag span {
+  color: #22d3ee;
+}
+
+.comparer-empty-feedback,
+.comparer-empty-placeholder {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Inline Component Loader Ring Core Mechanics */
+.comparer-loader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 16px;
+}
+
+.comparer-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--spinner-track);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spinComparer 0.75s linear infinite;
+}
+
+.comparer-error-text-display {
+  color: #f87171;
+  text-align: center;
+  padding: 24px;
+  font-weight: 500;
+}
+
+@keyframes spinComparer {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   3. MOBILE RESPONSIVE ACCORDION DEGRADES (Zero Side Scrolling)
+   ========================================================================== */
+@media screen and (max-width: 640px) {
+  .modern-telemetry-table,
+  .modern-telemetry-table thead,
+  .modern-telemetry-table tbody,
+  .modern-telemetry-table th,
+  .modern-telemetry-table td,
+  .modern-telemetry-table tr {
+    display: block;
+  }
+
+  .modern-telemetry-table thead {
+    display: none;
+  }
+
+  .modern-telemetry-table tr {
+    margin-bottom: 16px;
+    background: var(--bg-panel-ambient);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .modern-telemetry-table td {
+    text-align: right;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 45%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 38px;
+    box-sizing: border-box;
+  }
+
+  .modern-telemetry-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    width: 40%;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .modern-telemetry-table td:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Container spacing and alignment */
+.metrics-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px; /* Generous spacing between tags */
+  margin: 20px 0 24px 0; /* Keeps clear distance from title and table */
+}
+
+/* Individual tag chip base style */
+.metric-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  background-color: #1e2235;
+  color: #b0b8c4;
+  border: 1px solid #33384e;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.metric-tag span {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: #8c98a9;
+}
+
+.metric-tag strong {
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+/* Specific color theme badges */
+.tag-total {
+  border-color: #6366f1;
+  background-color: rgba(99, 102, 241, 0.12);
+}
+
+.tag-males {
+  border-color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.tag-females {
+  border-color: #f472b6;
+  background-color: rgba(244, 114, 182, 0.12);
+}
+
+.tag-other {
+  border-color: #a855f7;
+  background-color: rgba(168, 85, 247, 0.12);
+}
+
+/* 📱 Mobile responsiveness: Displays tags as a clean 2x2 grid on phone screens */
+@media screen and (max-width: 600px) {
+  .metrics-tags-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .metric-tag {
+    padding: 10px 14px;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

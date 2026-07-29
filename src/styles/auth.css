@@ -1,0 +1,345 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f1f5f9;
+  --bg-panel: #ffffff;
+  --bg-input: #ffffff;
+  --text-primary: #1e293b;         /* Soft charcoal instead of harsh black */
+  --text-secondary: #475569;       /* Deep gray for readable body text */
+  --text-muted: #94a3b8;           /* Subdued secondary tones */
+  --border-color: rgba(15, 23, 42, 0.08);
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
+  --btn-text: #ffffff;
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #05070f;
+  --bg-panel: #090d16;
+  --bg-input: #0f172a;
+  --text-primary: #f8fafc;         /* 🌟 Premium off-white eliminates sharp glare */
+  --text-secondary: #cbd5e1;       /* Comfortable reading text */
+  --text-muted: #64748b;           /* Muted support copy */
+  --border-color: rgba(255, 255, 255, 0.06);
+  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
+  --btn-text: #030712;
+}
+
+/* ==========================================================================
+   1. CORE PAGE LAYOUT FRAMEWORKS
+   ========================================================================== */
+.auth-page-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s var(--transition-smooth), color 0.3s var(--transition-smooth);
+}
+
+/* Brand Panel (Left Side Desktop) */
+.auth-brand-side {
+  position: relative;
+  flex: 1;
+  display: none;
+  background-color: var(--bg-panel);
+  border-right: 1px solid var(--border-color);
+  transition: background-color 0.3s var(--transition-smooth), border-color 0.3s var(--transition-smooth);
+}
+
+@media (min-width: 1024px) {
+  .auth-brand-side {
+    display: flex;
+    align-items: center;
+    padding: 60px;
+  }
+}
+
+.brand-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image:
+    radial-gradient(at 0% 0%, #6366f1 0px, transparent 50%),
+    radial-gradient(at 100% 100%, #22d3ee 0px, transparent 50%);
+}
+
+.brand-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.brand-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 64px;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.brand-hero-text h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: -0.03em;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.brand-hero-text p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+/* Form Panel Structure */
+.auth-form-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 24px;
+  background-color: var(--bg-page);
+  transition: background-color 0.3s var(--transition-smooth);
+}
+
+@media (min-width: 640px) {
+  .auth-form-side {
+    padding: 60px;
+  }
+}
+
+.auth-form-wrapper {
+  margin: auto;
+  width: 100%;
+  max-width: 400px;
+  animation: authFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-header-mobile {
+  display: flex;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .auth-header-mobile {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   2. INTERACTIVE VECTOR SYMBOL ARCHITECTURE
+   ========================================================================== */
+.brand-symbol-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.brand-symbol-svg .outer-ring {
+  transform-origin: center;
+  animation: slowRotate 24s linear infinite;
+}
+
+/* State-driven interactive animations */
+.brand-symbol-svg.is-processing .outer-ring {
+  animation: fastRotate 2s linear infinite;
+  stroke: #22d3ee;
+}
+
+.brand-symbol-svg.is-processing .inner-ring {
+  animation: radialPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fastRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radialPulse {
+  0% {
+    opacity: 0.6;
+    stroke-width: 1.5px;
+  }
+  100% {
+    opacity: 1;
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 4px #6366f1);
+  }
+}
+
+/* ==========================================================================
+   3. GEOMETRIC INPUT GRID CONTROLS
+   ========================================================================== */
+.auth-title-group {
+  margin-bottom: 32px;
+}
+
+.auth-title {
+  color: var(--text-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.auth-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-symbol {
+  position: absolute;
+  left: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.input-with-icon input {
+  width: 100%;
+  padding: 14px 16px 14px 44px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-with-icon input:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: var(--bg-page);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.input-with-icon input:focus + .input-symbol {
+  color: #6366f1;
+}
+
+/* ==========================================================================
+   4. FORM SUBMISSION INTERACTIVE CONTROLS
+   ========================================================================== */
+.auth-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: var(--brand-gradient);
+  border: none;
+  border-radius: 8px;
+  color: var(--btn-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.2s ease, background 0.3s var(--transition-smooth), color 0.3s var(--transition-smooth);
+  margin-top: 12px;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.auth-submit-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-symbol {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.auth-submit-btn:hover .btn-symbol {
+  transform: translateX(3px);
+}
+
+.auth-footer-text {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-top: 32px;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.forgot-link {
+  font-size: 0.825rem;
+  color: #6366f1; /* Changed to use brand primary accent for safe accessibility on diverse backdrops */
+  text-decoration: none;
+}
+
+.dark-theme .forgot-link {
+  color: #22d3ee; /* Keeps cyan variant link context locked strictly to dark panel states */
+}
+
+/* ==========================================================================
+   5. TIMELINE MOTIONS
+   ========================================================================== */
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

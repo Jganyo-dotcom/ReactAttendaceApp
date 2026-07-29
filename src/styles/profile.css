@@ -1,0 +1,383 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Abstract Global Bindings)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-stack:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-panel-ambient: #f1f5f9;
+  --bg-input: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-dimmed: #334155;
+  --border-color: #cbd5e1;
+  --border-color-intense: #cbd5e1;
+  --border-color-muted: #e2e8f0;
+  --glass-blend: rgba(15, 23, 42, 0.4);
+  --glass-blur: 4px;
+  --brand-gradient: linear-gradient(135deg, #6366f1, #4f46e5);
+  --accent-brand: #6366f1;
+  --accent-brand-hover: #4f46e5;
+  --accent-brand-glow: rgba(99, 102, 241, 0.12);
+  --avatar-ring: #ffffff;
+  --shadow-panel:
+    0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-drawer: -10px 0 30px rgba(0, 0, 0, 0.08);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #030712;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: #0f172a;
+  --bg-input: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-dimmed: #e2e8f0;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-intense: rgba(255, 255, 255, 0.15);
+  --border-color-muted: rgba(255, 255, 255, 0.04);
+  --glass-blend: rgba(3, 7, 18, 0.6);
+  --glass-blur: 8px;
+  --brand-gradient: linear-gradient(135deg, #818cf8, #6366f1);
+  --accent-brand: #818cf8;
+  --accent-brand-hover: #a5b4fc;
+  --accent-brand-glow: rgba(129, 140, 248, 0.15);
+  --avatar-ring: #0b0f19;
+  --shadow-panel: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+  --shadow-drawer: -10px 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   1. MASTER CORE POSITIONING & SURFACE CONTAINERS
+   ========================================================================== */
+.react-profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  font-family: var(--font-stack);
+  min-height: calc(100vh - 4rem);
+  background-color: var(--bg-page);
+  transition: background-color 0.3s var(--transition-smooth);
+}
+
+.profile-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color-muted);
+  border-radius: 16px;
+  box-shadow: var(--shadow-panel);
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem;
+  box-sizing: border-box;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.profile-card h2 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ==========================================================================
+   2. AVATAR CANVAS UPLOAD LAYOUT RULES
+   ========================================================================== */
+.avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 3px solid var(--avatar-ring);
+  outline: 2px solid var(--border-color);
+  transition:
+    transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    outline-color 0.3s;
+}
+
+.avatar-wrapper:hover {
+  transform: scale(1.03);
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatar-wrapper:hover .avatar-overlay {
+  opacity: 1;
+}
+
+.avatar-overlay span {
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.avatar-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   3. UI FORM ELEMENT CONTROLS
+   ========================================================================== */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color-intense);
+  background-color: var(--bg-input);
+  color: var(--text-dimmed);
+  font-size: 0.95rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.3s;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--accent-brand);
+  box-shadow: 0 0 0 3px var(--accent-brand-glow);
+}
+
+.form-group input[readonly] {
+  background-color: var(--bg-panel-ambient);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-color: var(--border-color-muted);
+}
+
+/* ==========================================================================
+   4. ACTION EXECUTION CONTROLS
+   ========================================================================== */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background-color: var(--accent-brand);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-brand-hover);
+}
+
+.btn-primary:disabled {
+  background-color: var(--text-muted);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--accent-brand);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
+
+.btn-link:hover {
+  color: var(--accent-brand-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   5. SLIDE DRAWER MODAL EXECUTION STRUCTURES
+   ========================================================================== */
+.slide-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--glass-blend);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+}
+
+.slide-modal.show-modal {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-modal-content {
+  background-color: var(--bg-panel);
+  border-left: 1px solid var(--border-color-muted);
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  padding: 3rem 2.5rem;
+  box-shadow: var(--shadow-drawer);
+  box-sizing: border-box;
+  position: relative;
+  transform: translateX(100%);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.3s;
+}
+
+.slide-modal.show-modal .slide-modal-content {
+  transform: translateX(0);
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 1.75rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+}
+
+.slide-modal-content h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   6. FRAMEWORK ANIMATION TIMINGS
+   ========================================================================== */
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   7. MOBILE RESPONSIVE OPTIMIZATIONS
+   ========================================================================== */
+@media (max-width: 480px) {
+  .react-profile-container {
+    padding: 1rem 0.5rem;
+  }
+  .profile-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  .form-actions {
+    flex-direction: column-reverse;
+    gap: 1rem;
+    width: 100%;
+  }
+  .form-actions button {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem; /* Better touch target for thumbs */
+  }
+  .slide-modal-content {
+    padding: 2.5rem 1.5rem;
+  }
+}

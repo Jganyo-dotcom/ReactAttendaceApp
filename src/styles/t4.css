@@ -1,0 +1,434 @@
+/* ==========================================================================
+   0. SYSTEM INTEGRATION & CONTAINER DESIGN TOKENS
+   ========================================================================== */
+.light-theme .attendance-marking-scaffold {
+  --marking-card-bg: rgba(255, 255, 255, 0.85);
+  --marking-card-border: rgba(15, 23, 42, 0.08);
+  --marking-inner-bg: #ffffff;
+  --marking-inner-border: rgba(15, 23, 42, 0.12);
+  --marking-item-bg: rgba(15, 23, 42, 0.02);
+  --marking-item-hover: rgba(15, 23, 42, 0.04);
+
+  /* State Indicator Remappings */
+  --state-absent-bg: rgba(71, 85, 105, 0.1);
+  --state-absent-text: #475569;
+  --state-absent-border: rgba(71, 85, 105, 0.2);
+}
+
+.dark-theme .attendance-marking-scaffold,
+:root:not(.light-theme) .attendance-marking-scaffold {
+  --marking-card-bg: rgba(11, 15, 25, 0.65);
+  --marking-card-border: rgba(255, 255, 255, 0.05);
+  --marking-inner-bg: #0f172a;
+  --marking-inner-border: rgba(255, 255, 255, 0.08);
+  --marking-item-bg: rgba(15, 23, 42, 0.3);
+  --marking-item-hover: rgba(255, 255, 255, 0.01);
+
+  /* State Indicator Remappings */
+  --state-absent-bg: rgba(30, 41, 59, 0.4);
+  --state-absent-text: #94a3b8;
+  --state-absent-border: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   1. CORE PAGE LAYOUT SCAFFOLDS
+   ========================================================================== */
+.attendance-marking-scaffold {
+  padding: 32px 24px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.marking-controls-card {
+  background: var(--marking-card-bg);
+  border: 1px solid var(--marking-card-border);
+  border-radius: 16px;
+  padding: 24px 32px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  margin-bottom: 24px;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.marking-controls-card h2 {
+  color: var(--text-main) !important;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+}
+
+.marking-action-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 580px) {
+  .marking-action-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.marking-search-box {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--marking-inner-bg) !important;
+  border: 1px solid var(--marking-inner-border) !important;
+  color: var(--text-main) !important;
+  font-size: 0.95rem;
+  outline: none;
+  border-radius: 8px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.marking-search-box:focus {
+  border-color: var(--btn-hover-border) !important;
+  box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+.btn-refresh-marking {
+  padding: 12px 20px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--text-main) !important;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  height: 45px;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.btn-refresh-marking:hover {
+  background: var(--btn-hover);
+  border-color: var(--btn-hover-border);
+}
+
+.marking-system-footnote-tag {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   2. INTERACTIVE FEED REGISTRY LIST ELEMENTS
+   ========================================================================== */
+.marking-list-card {
+  background: var(--marking-card-bg);
+  border: 1px solid var(--marking-card-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.attendance-interactive-feed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.attendance-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--marking-item-bg);
+  border: 1px solid var(--marking-card-border);
+  border-radius: 10px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.2s;
+}
+
+.attendance-feed-item:hover {
+  background: var(--marking-item-hover);
+}
+
+.person-identity-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main) !important;
+}
+
+/* ==========================================================================
+   3. STATE ENGINE INDUSTRIAL TOGGLE ACTION BUTTONS
+   ========================================================================== */
+.attendance-velocity-trigger-btn {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  min-width: 140px;
+  text-align: center;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.attendance-velocity-trigger-btn.state-absent {
+  background: var(--state-absent-bg);
+  color: var(--state-absent-text) !important;
+  border-color: var(--state-absent-border);
+}
+
+.attendance-velocity-trigger-btn.state-absent:hover {
+  background: var(--btn-hover);
+  color: var(--text-main) !important;
+}
+
+.attendance-velocity-trigger-btn.state-present {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981 !important;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.attendance-velocity-trigger-btn.state-present:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.attendance-velocity-trigger-btn.state-stayed {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.12),
+    rgba(34, 211, 238, 0.12)
+  );
+  color: #06b6d4 !important;
+  border-color: rgba(34, 211, 238, 0.3);
+  box-shadow: 0 2px 8px rgba(34, 211, 238, 0.05);
+}
+
+.attendance-velocity-trigger-btn.state-stayed:hover {
+  filter: brightness(0.95);
+}
+
+/* Pagination Controls */
+.pagination-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--marking-card-border);
+}
+
+.btn-pagination-nav {
+  padding: 8px 16px;
+  background: var(--marking-inner-bg);
+  border: 1px solid var(--marking-inner-border);
+  color: var(--text-main) !important;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-pagination-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-pagination-nav:not(:disabled):hover {
+  border-color: var(--btn-hover-border);
+  background: var(--marking-item-hover);
+}
+
+.pagination-page-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.marking-inline-loader {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted) !important;
+  font-size: 0.9rem;
+}
+
+.marking-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--marking-inner-border);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spinMarking 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   4. ANIMATED OVERLAY FLASH MODAL
+   ========================================================================== */
+.modal-backdrop-blur-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 7, 15, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  animation: overlayFadeIn 0.25s ease-out forwards;
+}
+
+.action-flash-circle-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 40px;
+  background: rgba(30, 41, 59, 0.85);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: cardPopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.action-flash-circle-node.node-win {
+  box-shadow: 0 0 32px rgba(16, 185, 129, 0.25);
+}
+
+.action-flash-circle-node.node-fail {
+  box-shadow: 0 0 32px rgba(239, 68, 68, 0.25);
+}
+
+.feedback-status-text {
+  margin-top: 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  text-align: center;
+}
+
+/* ==========================================================================
+   5. SVG ICON & ANIMATION STYLES (PURE TRANSPARENT BACKGROUNDS)
+   ========================================================================== */
+.animated-icon-wrapper {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  overflow: visible;
+}
+
+.animated-svg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: block;
+  fill: none !important;
+  background: transparent !important;
+  overflow: visible;
+}
+
+/* Base Ring Circle */
+.svg-circle {
+  fill: none !important;
+  stroke-width: 3.5;
+  stroke-miterlimit: 10;
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  animation: strokeCircle 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.node-win .svg-circle {
+  stroke: #10b981; /* Success Green */
+}
+
+.node-fail .svg-circle {
+  stroke: #ef4444; /* Error Red */
+}
+
+/* Animated Check Mark */
+.svg-check {
+  fill: none !important;
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke-width: 4;
+  stroke: #10b981;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: strokeCheck 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.3s forwards;
+}
+
+/* Animated Cross (X) */
+.svg-cross {
+  fill: none !important;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  stroke-width: 4;
+  stroke: #ef4444;
+  stroke-linecap: round;
+  animation: strokeCross 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.3s forwards;
+}
+
+/* ==========================================================================
+   6. KEYFRAME DEFINITIONS
+   ========================================================================== */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes strokeCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes strokeCheck {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes strokeCross {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes spinMarking {
+  to {
+    transform: rotate(360deg);
+  }
+}

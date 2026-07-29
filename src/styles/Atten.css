@@ -1,0 +1,368 @@
+/* ==========================================================================
+   0. SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-color: #f1f5f9;
+  --panel-color: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(15, 23, 42, 0.08);
+  --text-primary: #1e293b; /* Soft slate charcoal */
+  --text-secondary: #475569; /* Mid-tone gray */
+  --text-muted: #94a3b8; /* Subdued silver */
+  --input-bg: #ffffff;
+  --th-bg: rgba(15, 23, 42, 0.04);
+  --tr-hover: rgba(15, 23, 42, 0.02);
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
+  --btn-text: #ffffff;
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-color: #05070f;
+  --panel-color: rgba(11, 15, 25, 0.65);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --text-primary: #f1f5f9; /* 🌟 Softer premium off-white (no harsh glare) */
+  --text-secondary: #cbd5e1; /* Comfortable reading gray */
+  --text-muted: #64748b; /* Low-contrast details */
+  --input-bg: #0f172a;
+  --th-bg: rgba(15, 23, 42, 0.6);
+  --tr-hover: rgba(255, 255, 255, 0.02);
+  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
+  --btn-text: #030712;
+}
+
+/* ==========================================================================
+   1. CORE PAGE LAYOUT SCAFFOLDS
+   ========================================================================== */
+.attendance-report-container {
+  padding: 32px 24px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Control Configurations Panel Card Structure */
+.controls-panel-card {
+  background: var(--panel-color); /* 🔄 Theme Adaptive */
+  border: 1px solid var(--border-color); /* 🔄 Theme Adaptive */
+  border-radius: 16px;
+  padding: 24px 32px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition:
+    background-color 0.25s var(--transition-smooth),
+    border-color 0.25s var(--transition-smooth);
+}
+
+.controls-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .controls-form-row {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.date-picker-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.date-picker-box label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted); /* 🔄 Theme Adaptive */
+  transition: color 0.25s var(--transition-smooth);
+}
+
+.date-picker-box input[type="date"] {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--input-bg); /* 🔄 Theme Adaptive Inner Well */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary); /* 🔄 Theme Adaptive Soft White/Dark Slate */
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.date-picker-box input[type="date"]:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.btn-primary-report {
+  padding: 12px 28px;
+  background: var(--brand-gradient); /* 🔄 Theme Adaptive */
+  border: none;
+  border-radius: 8px;
+  color: var(--btn-text); /* 🔄 Automatic Contrast Flipping */
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 47px;
+}
+
+.btn-primary-report:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+}
+
+/* Dynamic Live Query Searching Elements */
+.report-search-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--input-bg); /* 🔄 Unified input backgrounds */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.report-search-input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+}
+
+/* Main Display Table Panels Scaffolds */
+.attendance-table-card {
+  background: var(--panel-color); /* 🔄 Theme Adaptive */
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition:
+    background-color 0.25s var(--transition-smooth),
+    border-color 0.25s var(--transition-smooth);
+}
+
+.report-table-heading {
+  font-size: 1.25rem;
+  color: var(--text-primary); /* 🔄 Theme Adaptive Soft Primary */
+  margin-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  transition: color 0.25s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   2. PRODUCTION DATA TELEMETRY MATRIX TABLE ARCHITECTURE
+   ========================================================================== */
+.table-responsive-scroller {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.modern-telemetry-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.modern-telemetry-table th {
+  background: var(--th-bg); /* 🔄 Variable row caps */
+  color: var(--text-primary);
+  padding: 14px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+  text-transform: uppercase;
+  font-size: 0.725rem;
+  letter-spacing: 0.05em;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.modern-telemetry-table td {
+  padding: 14px 16px;
+  color: var(--text-secondary); /* 🔄 Easy-to-read secondary text tier */
+  border-bottom: 1px solid var(--border-color);
+  transition:
+    color 0.25s ease,
+    border-bottom-color 0.25s ease;
+}
+
+.modern-telemetry-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.modern-telemetry-table tbody tr:hover {
+  background-color: var(
+    --tr-hover
+  ); /* 🔄 Smooth adaptive selection highlight */
+}
+
+/* 🔴 Absentee Flag Indicator Alert Style Layer Row */
+.modern-telemetry-table tr.flagged-row {
+  background-color: rgba(239, 68, 68, 0.03) !important;
+}
+.modern-telemetry-table tr.flagged-row td {
+  border-bottom-color: rgba(239, 68, 68, 0.12);
+  color: #f87171; /* Scaled down slightly to prevent neon glare on dark backgrounds */
+}
+
+/* Status Indicator Pill Badges Scaffolding */
+.status-pill {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.status-pill.present {
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.status-pill.absent {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.marked-by-cell {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.table-empty-row-text {
+  text-align: center;
+  padding: 32px !important;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.report-footer-message-tag {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.report-empty-placeholder {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Inline Component Loader Ring Variables */
+.report-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 16px;
+}
+
+.report-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border-color);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.loader-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6366f1;
+  letter-spacing: 0.1em;
+}
+
+.report-error-feedback-text {
+  color: #f87171;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 24px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   3. MOBILE RESPONSIVE ACCORDION CARDS DOWNGRADE (No Side Scrolling)
+   ========================================================================== */
+@media screen and (max-width: 640px) {
+  .modern-telemetry-table,
+  .modern-telemetry-table thead,
+  .modern-telemetry-table tbody,
+  .modern-telemetry-table th,
+  .modern-telemetry-table td,
+  .modern-telemetry-table tr {
+    display: block;
+  }
+
+  .modern-telemetry-table thead {
+    display: none;
+  }
+
+  .modern-telemetry-table tr {
+    margin-bottom: 16px;
+    background: var(--tr-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .modern-telemetry-table td {
+    text-align: right;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    padding-left: 45%;
+  }
+
+  .modern-telemetry-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 12px;
+    width: 40%;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .modern-telemetry-table td:last-child {
+    border-bottom: none;
+  }
+}

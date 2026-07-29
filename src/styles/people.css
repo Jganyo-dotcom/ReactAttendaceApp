@@ -1,0 +1,246 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Abstract Global Bindings)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-stack:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-panel-ambient: rgba(241, 245, 249, 0.5);
+  --bg-input: #ffffff;
+  --bg-input-focus: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-dimmed: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-color-intense: #cbd5e1;
+  --glass-blend: rgba(255, 255, 255, 0.75);
+  --glass-blur: 24px;
+  --accent-alert: #dc2626;
+  --accent-alert-glow: rgba(220, 38, 38, 0.08);
+  --accent-alert-light: #f87171;
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #030712;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: rgba(15, 23, 42, 0.35);
+  --bg-input: #0f172a;
+  --bg-input-focus: #090d16;
+  --text-primary: #ffffff;
+  --text-secondary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dimmed: #64748b;
+  --border-color: rgba(255, 255, 255, 0.04);
+  --border-color-intense: rgba(255, 255, 255, 0.08);
+  --glass-blend: rgba(11, 15, 25, 0.65);
+  --glass-blur: 24px;
+  --accent-alert: #ef4444;
+  --accent-alert-glow: rgba(239, 68, 68, 0.1);
+  --accent-alert-light: #f87171;
+}
+
+/* ==========================================================================
+   1. MASTER CORE MESH POSITIONING RULES
+   ========================================================================== */
+.absent-panel-container {
+  padding: 32px 24px;
+  max-width: 760px; /* Aligns with compact single column view aesthetics */
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.absent-controls-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 16px;
+  padding: 24px 32px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  margin-bottom: 24px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.absent-controls-card h2 {
+  color: var(--text-primary);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.015em;
+}
+
+.absent-search-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s var(--transition-smooth);
+}
+
+.absent-search-input:focus {
+  border-color: var(
+    --accent-alert
+  ); /* Alert themed crimson accent indicators mapping */
+  box-shadow: 0 0 0 4px var(--accent-alert-glow);
+  background: var(--bg-input-focus);
+}
+
+/* ==========================================================================
+   2. INTERACTIVE FEED REGISTRY LIST ELEMENTS
+   ========================================================================== */
+.absent-list-card {
+  background: var(--glass-blend);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.absent-interactive-feed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.absent-feed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 20px;
+  background: var(--bg-panel-ambient);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all 0.15s ease;
+}
+
+.absent-feed-item:hover {
+  background: var(--bg-input);
+  border-color: var(--border-color-intense);
+}
+
+@media (min-width: 480px) {
+  .absent-feed-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+}
+
+.absent-person-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.absent-person-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.absent-person-dept {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.absent-person-contact {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+/* Unified Pagination Token Controls Navigation row Bar */
+.absent-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-pagination-nav {
+  padding: 10px 18px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--transition-smooth);
+  user-select: none;
+}
+
+.btn-pagination-nav:hover:not(:disabled) {
+  background: var(--bg-panel-ambient);
+  color: var(--text-primary);
+  border-color: var(--border-color-intense);
+}
+
+.btn-pagination-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination-page-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-dimmed);
+  letter-spacing: 0.01em;
+}
+
+.absent-empty-feedback,
+.absent-empty-placeholder {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--text-dimmed);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Processing Telemetry Loader Animation Styles */
+.absent-inline-loader {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.absent-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-alert-light);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spinAbs 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spinAbs {
+  to {
+    transform: rotate(360deg);
+  }
+}

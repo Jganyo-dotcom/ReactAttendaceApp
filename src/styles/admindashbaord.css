@@ -1,0 +1,436 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-color: #f1f5f9;
+  --panel-color: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(15, 23, 42, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
+  --card-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-color: #05070f;
+  --panel-color: rgba(30, 41, 59, 0.4);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --brand-gradient: linear-gradient(90deg, #6366f1, #22d3ee);
+  --card-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   1. MASTER STRUCTURE & CONTENT SCAFFOLDS (Theme-Aware & Responsive)
+   ========================================================================== */
+.dashboard-view-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  background-color: var(--bg-color); /* 🔄 Theme Adaptive */
+  transition: background-color 0.3s var(--transition-smooth);
+}
+
+.dashboard-inner-scaffold {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Instructs the inner canvas to grow and occupy all vertical space */
+  width: 100%;
+}
+
+/* ==========================================================================
+   2. DASHBOARD RESPONSIVE CONTENT MESH (Fixed & Centered for Big Screens)
+   ========================================================================== */
+main.dashboard-grid-container {
+  display: flex !important; /* Force flex behavior over global styling setups */
+  justify-content: center !important; /* Centers form horizontally on mobile */
+  align-items: center !important; /* Centers form vertically on mobile */
+  padding: 32px 20px; /* Snug vertical breathing room for phone glass screens */
+  box-sizing: border-box;
+  flex: 1; /* Claims all active middle space */
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  main.dashboard-grid-container {
+    padding: 40px 24px;
+    display: flex !important;
+    justify-content: center !important; /* 🟢 DEAD-CENTER HORIZONTAL */
+    align-items: center !important; /* 🟢 DEAD-CENTER VERTICAL */
+    min-height: calc(
+      100vh - 84px
+    ); /* Stretches container frame down to footer boundaries */
+    flex: 1 0 auto;
+  }
+}
+
+main.dashboard-grid-container section {
+  width: 100%;
+  max-width: 480px; /* Optimal reading and scanning constraint */
+  margin: 0 auto; /* 🟢 Forces balanced, equal margins on both left and right sides */
+  animation: dashboardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+main.dashboard-grid-container h2 {
+  font-size: 1.35rem; /* Slightly normalized for phone boundaries */
+  font-weight: 700;
+  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+@media (min-width: 640px) {
+  main.dashboard-grid-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+}
+
+/* ==========================================================================
+   3. FORM CORE & CONTEXTUAL SMART BANNERS
+   ========================================================================== */
+.form-card {
+  background: var(--panel-color); /* 🔄 Theme Adaptive */
+  border: 1px solid var(--border-color); /* 🔄 Theme Adaptive */
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: var(--card-shadow); /* 🔄 Theme Adaptive */
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth),
+    box-shadow 0.3s var(--transition-smooth);
+}
+
+.new-member-banner {
+  background: var(--brand-gradient); /* 🔄 Theme Adaptive */
+  opacity: 0.9;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff; /* Locked white contrast for gradient background visibility */
+  margin-bottom: 24px;
+  line-height: 1.4;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+  animation: bannerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ In light mode, swap text contrast inside banner to balance brand weight profile */
+.light-theme .new-member-banner {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. MODERN INPUT WELLS & CUSTOM DROPDOWNS
+   ========================================================================== */
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* Base styles for standard inputs and multi-option selectors */
+.form-card input[type="text"],
+.form-card select {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(
+    --bg-color
+  ); /* 🔄 Inputs act as wells carved into panel color */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  appearance: none; /* Strips browser default select dropdown arrow styles */
+  -webkit-appearance: none;
+}
+
+/* Injects custom chevron indicator specifically into choice menus */
+.form-card select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+/* Interactive focus handling states */
+.form-card input[type="text"]:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* Text placeholder visibility adjustments */
+.form-card input::placeholder {
+  color: var(--text-muted); /* 🔄 Theme Adaptive */
+}
+
+/* Options dropdown platform-level container overrides */
+.form-card select option {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+/* Block access state styling */
+.form-card input:disabled,
+.form-card select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   5. HARDWARE ACCELERATED TOGGLES & SWITCH PHYSICS
+   ========================================================================== */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  margin-bottom: 28px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--border-color); /* 🔄 Theme Adaptive border base */
+  border: 1px solid var(--border-color);
+  transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-muted); /* 🔄 Theme Adaptive knob */
+  transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch input:checked + .slider {
+  background: var(--brand-gradient); /* 🔄 Theme Adaptive tracking track */
+  border-color: transparent;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+  background-color: #ffffff; /* Pristine bright switch overlay tracking active paths */
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round::before {
+  border-radius: 50%;
+}
+
+.toggle-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary); /* 🔄 Theme Adaptive label */
+  user-select: none;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   6. PREMIUM INTERACTIVE NAVIGATION ACTION CONTROL 
+   ========================================================================== */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--brand-gradient); /* 🔄 Theme Adaptive Action Bar */
+  border: none;
+  border-radius: 8px;
+  color: #ffffff; /* Clean high-contrast typography matrix visibility */
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px -4px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.15);
+  box-shadow: 0 6px 24px -4px rgba(99, 102, 241, 0.45);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   7. STATEFUL TELEMETRY LOADER ARCHITECTURE
+   ========================================================================== */
+.loader-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--panel-color); /* 🔄 Match card panels seamlessly */
+  opacity: 0.95;
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  animation: loaderFadeIn 0.25s ease-out;
+}
+
+.loader-overlay.global-fullscreen {
+  position: fixed;
+  background: var(--bg-color); /* 🔄 Global backgrounds match site floors */
+  z-index: 9999;
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2.5px solid var(--border-color);
+  border-top-color: #6366f1;
+  border-right-color: #22d3ee;
+  border-radius: 50%;
+  animation: spinnerRotate 0.8s linear infinite;
+}
+
+.loading-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   8. STRUCTURAL ANIMATION HOOKS
+   ========================================================================== */
+@keyframes dashboardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bannerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loaderFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spinnerRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   BUTTON INLINE LOADING STATES
+   ========================================================================== */
+.btn-primary.btn-with-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px; /* Slightly taller for comfortable touch targets */
+}
+
+.btn-loader-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Spinner element inside button */
+.btn-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  flex-shrink: 0; /* Prevents flex items from squishing the circle */
+  animation: btnSpin 0.7s linear infinite;
+}
+
+@keyframes btnSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

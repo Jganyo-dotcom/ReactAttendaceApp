@@ -1,0 +1,467 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-stack:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-panel-ambient: rgba(241, 245, 249, 0.8);
+  --bg-input: #ffffff;
+  --bg-input-accent: rgba(59, 130, 246, 0.08);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --border-color-intense: #cbd5e1;
+  --glass-blend: rgba(255, 255, 255, 0.75);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
+  --btn-primary-text: #ffffff;
+  --spinner-track: #e2e8f0;
+  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+  --badge-bg: rgba(59, 130, 246, 0.1);
+  --badge-color: #2563eb;
+  --badge-border: rgba(59, 130, 246, 0.2);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-page: #05070f;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: rgba(15, 23, 42, 0.6);
+  --bg-input: #0f172a;
+  --bg-input-accent: rgba(59, 130, 246, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color-intense: rgba(255, 255, 255, 0.16);
+  --glass-blend: rgba(11, 15, 25, 0.65);
+  --glass-blur: 24px;
+  --brand-gradient: linear-gradient(135deg, #60a5fa, #3b82f6);
+  --btn-primary-text: #05070f;
+  --spinner-track: rgba(255, 255, 255, 0.05);
+  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  --badge-bg: rgba(99, 102, 241, 0.15);
+  --badge-color: #818cf8;
+  --badge-border: rgba(99, 102, 241, 0.3);
+}
+
+/* Default Fallback Theme */
+:root:not(.light-theme) {
+  @extend .dark-theme;
+}
+
+/* ==========================================================================
+   1. GLOBAL RESET & BASE STYLING
+   ========================================================================== */
+.hub-page-root,
+.hub-page-root * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-page-root {
+  font-family: var(--font-stack);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   2. LAYOUT GRID
+   ========================================================================== */
+main.grid {
+  width: 100%;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+section {
+  width: 100%;
+  min-width: 0;
+}
+
+.full-width-section {
+  grid-column: 1 / -1;
+}
+
+section h2 {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+section h2 span {
+  color: #3b82f6;
+}
+
+/* ==========================================================================
+   3. NAVIGATION SELECTOR
+   ========================================================================== */
+.page-navigation-group {
+  padding: 14px 16px;
+  background: var(--bg-panel);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.page-selector {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color-intense);
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  transition: border-color 0.2s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   4. CONTROL FORM CARDS
+   ========================================================================== */
+.form-card {
+  padding: 18px;
+  background: var(--bg-panel);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.search-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+  background: var(--bg-input);
+  transition: all 0.2s var(--transition-smooth);
+}
+
+.radio-label.is-selected {
+  border-color: #3b82f6;
+  background-color: var(--bg-input-accent);
+  color: #3b82f6;
+}
+
+.radio-label input[type="radio"] {
+  accent-color: #3b82f6;
+  width: 15px;
+  height: 15px;
+}
+
+.dynamic-input-container {
+  width: 100%;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color-intense);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  transition:
+    border-color 0.2s var(--transition-smooth),
+    box-shadow 0.2s var(--transition-smooth);
+}
+
+.form-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.btn-primary {
+  background: var(--brand-gradient);
+  color: var(--btn-primary-text);
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(59, 130, 246, 0.05);
+  transition:
+    background-color 0.2s var(--transition-smooth),
+    filter 0.2s var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* ==========================================================================
+   5. DATA RESULTS TABLE
+   ========================================================================== */
+.results-table-card {
+  background: var(--bg-panel);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.results-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+.results-table-card thead th {
+  background-color: var(--bg-panel-ambient);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.results-table-card tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.results-table-card tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.results-table-card tbody tr:hover {
+  background-color: var(--bg-input-accent);
+  transition: background-color 0.15s ease-in-out;
+}
+
+.badge-dept {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--badge-bg);
+  color: var(--badge-color);
+  border: 1px solid var(--badge-border);
+}
+
+.empty-state-cell {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 24px 16px !important;
+}
+
+/* ==========================================================================
+   6. LOADING OVERLAY
+   ========================================================================== */
+.loader-overlay-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.loader-overlay-fixed.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loader-container {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 24px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-overlay);
+}
+
+.spinner-neon {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--spinner-track);
+  border-radius: 50%;
+  border-top-color: #3b82f6;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   7. WIDESCREEN & DESKTOP STYLING (Min-width: 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  main.grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .page-navigation-group {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .page-selector {
+    max-width: 300px;
+  }
+}
+
+/* ==========================================================================
+   📱 MOBILE STACKING CARDS (Max-width: 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  .results-table-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow-x: visible;
+  }
+
+  .results-table-card table,
+  .results-table-card thead,
+  .results-table-card tbody,
+  .results-table-card th,
+  .results-table-card td,
+  .results-table-card tr {
+    display: block;
+  }
+
+  /* Hide headers visually */
+  .results-table-card thead {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  /* Style each row as an isolated mobile card */
+  .results-table-card tbody tr {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Key-value row layout */
+  .results-table-card tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    text-align: right;
+  }
+
+  .results-table-card tbody td:last-child {
+    border-bottom: none;
+  }
+
+  /* Render content from React data-label attribute */
+  .results-table-card tbody td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-right: 12px;
+    text-align: left;
+  }
+
+  /* Ensure empty state cell centers cleanly without labels */
+  .results-table-card tbody td.empty-state-cell {
+    display: block;
+    text-align: center;
+  }
+
+  .results-table-card tbody td.empty-state-cell::before {
+    content: none;
+  }
+}

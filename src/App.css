@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Theme Variables
+   ========================================================================== */
+html.dark-theme {
+  --bg-root: #05070f;
+  --bg-header: rgba(9, 13, 22, 0.75);
+  --border-header: rgba(255, 255, 255, 0.08);
+  --text-welcome: #ffffff;
+  --icon-color: #94a3b8;
+  --icon-hover-color: #ffffff;
+  --icon-hover-bg: rgba(255, 255, 255, 0.06);
+}
+
+html.light-theme {
+  --bg-root: #f8fafc;
+  --bg-header: rgba(255, 255, 255, 0.85);
+  --border-header: rgba(226, 232, 240, 0.8);
+  --text-welcome: #0f172a; /* Slate 900 - High contrast dark color */
+  --icon-color: #64748b;
+  --icon-hover-color: #0f172a;
+  --icon-hover-bg: rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   Core Page Layout Scaffolds
+   ========================================================================== */
+.dashboard-layout-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg-root);
+  transition: background-color 0.25s ease;
+}
+
+/* 1. FLEX DISPERSION HEADER ENGINE */
+.dashboard-global-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-header);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* 2. LEFT SIDE PROFILE CONTEXT BRACKETS */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Optimized avatar circle */
+.header-left .logo.profile-avatar-clean {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-header);
+  object-fit: cover;
+  display: block;
+}
+
+/* Welcome Text - Theme Adaptive */
+.header-left h1#welcome {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text-welcome);
+  transition: color 0.2s ease;
+}
+
+/* 3. RIGHT SIDE CONTROLS SHIFT */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Header Action Buttons */
+.theme-toggle-header-btn,
+.menu-trigger-hamburger {
+  background: transparent;
+  border: none;
+  color: var(--icon-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle-header-btn:hover,
+.menu-trigger-hamburger:hover {
+  color: var(--icon-hover-color);
+  background-color: var(--icon-hover-bg);
+}
+
+.theme-toggle-header-btn:hover {
+  transform: scale(1.05);
+}
+
+.theme-svg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dashboard-viewport-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Lightbox Pop Animation */
+@keyframes whatsappPop {
+  from {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,313 @@
+/* ==========================================================================
+   0. INTEGRATED SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   ========================================================================== */
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+/* ☀️ Light Mode Theme Layer */
+.light-theme {
+  --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  --bg-surface: #ffffff;
+  --bg-well: #f8fafc;
+  --text-main: #1e293b; /* Soft charcoal instead of harsh black */
+  --text-muted: #64748b;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --border-color: #cbd5e1;
+  --shadow-xl:
+    0 20px 25px -5px rgba(15, 23, 42, 0.08),
+    0 10px 10px -5px rgba(15, 23, 42, 0.04);
+  --loader-backdrop: rgba(255, 255, 255, 0.95);
+}
+
+/* 🌙 Dark Mode Theme Layer */
+.dark-theme {
+  --bg-gradient: linear-gradient(135deg, #05070f 0%, #0b0f19 100%);
+  --bg-surface: rgba(17, 24, 39, 0.7);
+  --bg-well: #0f172a;
+  --text-main: #f8fafc; /* 🌟 Softer off-white (shaves off the blinding glare) */
+  --text-muted: #94a3b8; /* Subdued silver-slate */
+  --color-primary: #6366f1; /* Vibrant accent built for dark screens */
+  --color-primary-hover: #4f46e5;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-xl: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+  --loader-backdrop: rgba(11, 15, 25, 0.95);
+}
+
+/* ==========================================================================
+   1. VARIABLES & RESET CONFIGURATION
+   ========================================================================== */
+.qr-generator-root,
+.qr-generator-root * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.qr-generator-root {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition:
+    background 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   2. MAIN WORKSPACE STRUCTURE
+   ========================================================================== */
+.main-content {
+  flex-grow: 1; /* Absorbs structural space so that footers below follow right after content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+
+.qr-container {
+  background-color: var(--bg-surface);
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth),
+    box-shadow 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   3. QR DISPLAY MATRIX PANELS
+   ========================================================================== */
+.qr-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.qr-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.qr-display-zone {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-well);
+  padding: 1rem;
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth);
+}
+
+.qr-display-zone.active {
+  border-style: solid;
+  border-color: var(--color-primary);
+  background-color: var(--bg-surface);
+}
+
+.qr-image {
+  max-width: 220px;
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.placeholder-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 240px;
+  line-height: 1.4;
+  transition: color 0.3s var(--transition-smooth);
+}
+
+.url-badge {
+  background-color: var(--bg-well);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+  word-break: break-all;
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.4s ease-out forwards;
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   4. INTERACTIVE ACTIONS SYSTEM
+   ========================================================================== */
+.btn {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff; /* Locked bright contrast for dark/light solid primary action paths */
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.btn-action {
+  background-color: var(--bg-well);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--border-color);
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.btn-action:hover {
+  background-color: var(--border-color);
+}
+
+.btn-action svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================================
+   5. INLINE LOADER BACKDROP
+   ========================================================================== */
+.loader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--loader-backdrop);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: background-color 0.3s var(--transition-smooth);
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--border-color);
+  border-bottom-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s var(--transition-smooth);
+}
+
+.loader-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  transition: color 0.3s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   6. ANIMATION TIMELINES
+   ========================================================================== */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   7. PRINT OVERRIDES MATRIX
+   ========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .qr-generator-root {
+    background: none !important;
+  }
+  .qr-container,
+  .qr-container *,
+  .qr-image {
+    visibility: visible;
+  }
+  .qr-container {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%, -30%);
+    box-shadow: none;
+    border: none;
+  }
+  .btn,
+  .actions-grid,
+  .qr-header p,
+  .url-badge {
+    display: none !important;
+  }
+}

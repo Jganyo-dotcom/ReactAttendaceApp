@@ -1,0 +1,526 @@
+/* ==========================================================================
+   1. MASTER BLUEPRINT LAYOUT WRAPPERS
+   ========================================================================== */
+.super-admin-layout-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #05070f;
+  color: #f3f4f6;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.super-admin-main-grid {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ==========================================================================
+   2. TOP HUDBAR COMPONENT STYLES
+   ========================================================================== */
+.super-admin-global-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: rgba(9, 13, 22, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 102;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-left .logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #030712;
+  font-weight: 800;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   3. PANEL SECTIONS & COMPONENT WELLS
+   ========================================================================== */
+.panel-form h2,
+.panel-table h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.form-card {
+  background: rgba(11, 15, 25, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+.form-group input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-signout,
+.btn-danger-filled {
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #030712;
+  border: none;
+  width: 100%;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.02);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-signout {
+  background: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.btn-signout:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.btn-danger-filled {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+}
+.btn-danger-filled:hover {
+  background-color: #dc2626;
+}
+
+.btn-table-utility {
+  padding: 6px 12px;
+  font-size: 0.775rem;
+  border-radius: 6px;
+}
+.btn-danger {
+  background: rgba(239, 68, 68, 0.08);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.btn-danger:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(11, 15, 25, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+}
+
+/* ==========================================================================
+   4. DATA PLATFORM LEDGER CORE TABLES
+   ========================================================================== */
+.admin-ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.admin-ledger-table th {
+  background: rgba(15, 23, 42, 0.6);
+  color: #f1f5f9;
+  padding: 14px 16px;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.06);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.admin-ledger-table td {
+  padding: 12px 16px;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.admin-ledger-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================================
+   5. OVERLAY MODAL SUITE SYSTEM
+   ========================================================================== */
+.modal-overlay-wrapper {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal-content-card {
+  background: #0b0f19;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.modal-subtitle-muted {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+.close-modal-x {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 1.5rem;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+}
+.close-modal-x:hover {
+  color: #ffffff;
+}
+.modal-actions-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.sign-out-warning-paragraph {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Fixed Screen Loader Matrix Mechanisms */
+.loader-overlay-fixed {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(5, 7, 15, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.spinner-element {
+  width: 32px;
+  height: 32px;
+  border: 2.5px solid rgba(255, 255, 255, 0.05);
+  border-top-color: #4facfe;
+  border-radius: 50%;
+  animation: spinSuperAdmin 0.75s linear infinite;
+}
+@keyframes spinSuperAdmin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   6. INDEPENDENT COMPONENT STANDALONE FOOTER
+   ========================================================================== */
+.super-admin-standalone-footer {
+  width: 100%;
+  background-color: #04060c;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 32px 24px;
+  margin-top: auto; /* Guarantees layout holds perfectly to screen base bounds */
+  box-sizing: border-box;
+}
+
+.footer-content-stack {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footer-content-stack p {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.footer-content-stack p strong {
+  color: #94a3b8;
+}
+
+.footer-links-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-links-row a {
+  font-size: 0.8rem;
+  color: #4facfe;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.footer-links-row a:hover {
+  color: #00f2fe;
+}
+
+.divider-split {
+  color: rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .footer-content-stack {
+    flex-direction: row;
+    justify-content: space-between; /* Spreads legal tags to left and support routes to right */
+  }
+}
+
+/* ==========================================================================
+   7. ENHANCED SUPER ADMIN LAYOUT RESPONSIVE & MOBILE ENGINE STYLES
+   ========================================================================== */
+
+/* Laptop/Desktop Matrix Optimization */
+@media (min-width: 1024px) {
+  .super-admin-main-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 32px;
+    padding: 40px;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .admin-ledger-table th,
+  .admin-ledger-table td {
+    padding: 16px 20px;
+    font-size: 0.95rem;
+  }
+
+  .table-email-string {
+    word-break: break-all;
+    max-width: 220px;
+  }
+}
+
+/* Responsive Menu Hamburger Toggle Styles */
+.hamburger-menu-trigger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 103;
+}
+
+.hamburger-menu-trigger .bar {
+  width: 100%;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hamburger Transform Animation States */
+.hamburger-menu-trigger.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger-menu-trigger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-menu-trigger.active .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Mobile Slide Out Panel Base Setup */
+.mobile-navigation-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 280px;
+  height: 100vh;
+  background-color: #0b0f19;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  padding: 90px 24px 30px 24px;
+  gap: 16px;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.mobile-navigation-drawer.open {
+  right: 0;
+}
+
+.btn-mobile-nav {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #f3f4f6;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.btn-mobile-nav:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn-mobile-nav.signout-action {
+  margin-top: auto;
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  text-align: center;
+} /* Media Query Trigger Hook for Mobile/Tablet Breakpoint view layers */
+@media (max-width: 1023px) {
+  .desktop-actions {
+    display: none !important;
+  }
+  .hamburger-menu-trigger {
+    display: flex;
+  } /* Responsive Stacked Form Factor Table Engine Mode */
+  .admin-ledger-table thead {
+    display: none;
+  }
+  .admin-ledger-table tr {
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .admin-ledger-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border: none !important;
+    font-size: 0.9rem;
+    text-align: right;
+  }
+  .admin-ledger-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #94a3b8;
+    text-align: left;
+    margin-right: 16px;
+  }
+  .admin-ledger-table td.actions-cell {
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  }
+}
