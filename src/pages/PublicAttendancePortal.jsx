@@ -1,121 +1,185 @@
-import React, { useState, useEffect, useRef } from "react";
-import "../styles/PublicAttendancePortal.css";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import "../styles/PublicAttendance.css";
 
 const API_BASE_URI = "https://attandance-app-1.onrender.com/api/guest";
+const RECORDS_PER_PAGE = 10;
 
-export default function PublicAttendancePortal() {
-  // --- STATE SYSTEM ---
-  const [selectedOrg, setSelectedOrg] = useState("");
-  const [pinDigits, setPinDigits] = useState(["", "", "", "", "", ""]);
+export default function PublicAttendance() {
+  // Theme state
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("theme") || "dark",
+  );
+
+  // App & Data states
+  const [org, setOrg] = useState("");
+  const [pin, setPin] = useState(["", "", "", "", "", ""]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [personnel, setPersonnel] = useState([]);
-
-  // Pagination & Layouts
+  const [staff, setStaff] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [isSearchEnabled, setIsSearchEnabled] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+
+  // UI Control states
+  const [loading, setLoading] = useState(false);
+  const [searchUnlocked, setSearchUnlocked] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState("../logo.png");
 
-  // DOM Input references for tracking consecutive PIN focus shifts
-  const pinRefs = [
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-  ];
+  // Refs for focusing inputs
+  const pinRefs = useRef([]);
+  const gridRef = useRef(null);
 
-  // --- LIFECYCLE EFFECT RUNNERS ---
-  // Read and handle layout branding safely from localStorage
-//   useEffect(() => {
-//     const storedUser = localStorage.getItem("user");
-//     if (storedUser) {
-//       try {
-//         const user = JSON.parse(storedUser);
-//         if (user?.avatarUrl) {
-//           setAvatarUrl(user.avatarUrl);
-//         }
-//       } catch (e) {
-//         console.error("Error parsing user profile avatar data:", e);
-//       }
-//     }
-//   }, []);
-
-  // Debounce structural search inputs to minimize background noise
+  // Sync Theme attribute on wrapper or html root
   useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-      setCurrentPage(1); // Reset page balance point when searching
-    }, 400);
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
-    return () => clearTimeout(handler);
-  }, [searchTerm]);
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
-  // Execute secondary updates when parameters shift or search clears out
+  // Sync Local Storage User Avatar safely
   useEffect(() => {
-    const combinedPin = pinDigits.join("");
-    if (selectedOrg && combinedPin.length === 6) {
-      fetchAttendanceRecords(currentPage, debouncedSearch);
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      try {
+        const user = JSON.parse(storedUser);
+        if (user && user.avatarUrl) {
+          setAvatarUrl(user.avatarUrl);
+        }
+      } catch (e) {
+        console.error("Error parsing user profile avatar data:", e);
+      }
     }
-  }, [selectedOrg, currentPage, debouncedSearch]);
+  }, []);
 
-  // --- ACTIONS & API INTERACTION LAYERS ---
-  const fetchAttendanceRecords = async (pageTarget = 1, searchString = "") => {
-    const finalPin = pinDigits.join("");
-    if (!selectedOrg || finalPin.length !== 6) return;
+  // Fetch Attendance Pipeline
+  const loadAttendance = useCallback(
+    async (overridePage, overrideSearch, overridePin) => {
+      const activeOrg = org;
+      const activePin = overridePin !== undefined ? overridePin : pin.join("");
+      const activePage =
+        overridePage !== undefined ? overridePage : currentPage;
+      const activeSearch =
+        overrideSearch !== undefined ? overrideSearch : searchTerm;
 
-    setIsLoading(true);
-    try {
-      let endpoint = `${API_BASE_URI}/org/get-All/${selectedOrg}/${finalPin}?page=${pageTarget}&limit=10`;
-      if (searchString.trim()) {
-        endpoint += `&search=${encodeURIComponent(searchString.trim())}`;
+      if (!activeOrg) return alert("Please select an organization first.");
+      if (activePin.length !== 6)
+        return alert("Please provide the 6-digit access pin.");
+
+      setLoading(true);
+      try {
+        let url = `${API_BASE_URI}/org/get-All/${activeOrg}/${activePin}?page=${activePage}&limit=${RECORDS_PER_PAGE}`;
+
+        if (activeSearch.trim()) {
+          url += `&search=${encodeURIComponent(activeSearch.trim())}`;
+        }
+
+        const response = await fetch(url);
+        if (!response.ok) {
+          const errData = await response.json();
+          throw new Error(
+            errData.message || "Unauthorized: Invalid or expired pin.",
+          );
+        }
+
+        const data = await response.json();
+        setTotalPages(data.totalPages || 1);
+        setCurrentPage(data.page || 1);
+        setStaff(data.staff || []);
+        setSearchUnlocked(true);
+      } catch (error) {
+        console.error("Pipeline Breakdown:", error);
+        alert(error.message || "Error loading attendance records.");
+        setStaff([]);
+        setSearchUnlocked(false);
+      } finally {
+        setLoading(false);
       }
+    },
+    [org, pin, currentPage, searchTerm],
+  );
 
-      const response = await fetch(endpoint);
-      const data = await response.json();
+  // PIN Inputs Handler
+  const handlePinChange = (index, value) => {
+    const sanitized = value.replace(/\D/g, "");
+    const newPin = [...pin];
+    newPin[index] = sanitized.slice(-1);
+    setPin(newPin);
 
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Unauthorized: Invalid or expired pin.",
-        );
-      }
+    // Shift Focus Forward
+    if (sanitized && index < 5) {
+      pinRefs.current[index + 1]?.focus();
+    }
 
-      setPersonnel(data.staff || []);
-      setTotalPages(data.totalPages || 1);
-      setCurrentPage(data.page || 1);
-      setIsSearchEnabled(true);
-    } catch (err) {
-      console.error("Pipeline Breakdown:", err);
-      alert(err.message || "Error loading attendance records.");
-      setPersonnel([]);
-      setTotalPages(1);
-    } finally {
-      setIsLoading(false);
+    // Auto-Trigger when all 6 digits populated
+    const enteredPin = newPin.join("");
+    if (enteredPin.length === 6) {
+      setCurrentPage(1);
+      loadAttendance(1, searchTerm, enteredPin);
     }
   };
 
-  const handleMarkPresent = async (personId) => {
-    const finalPin = pinDigits.join("");
-    if (finalPin.length !== 6 || !selectedOrg) {
-      return alert(
-        "Missing tracking parameters or authorization code context.",
-      );
+  const handlePinKeyDown = (index, e) => {
+    if (e.key === "Backspace" && !pin[index] && index > 0) {
+      pinRefs.current[index - 1]?.focus();
     }
+  };
 
-    setIsLoading(true);
+  // Debounced Search Handler
+  useEffect(() => {
+    if (!searchUnlocked) return;
+
+    const timer = setTimeout(() => {
+      loadAttendance(1, searchTerm);
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [searchTerm, searchUnlocked, loadAttendance]);
+
+  const handleOrgChange = (e) => {
+    const selectedOrg = e.target.value;
+    setOrg(selectedOrg);
+    setPin(["", "", "", "", "", ""]);
+    setStaff([]);
+    setSearchUnlocked(false);
+
+    if (selectedOrg) {
+      setTimeout(() => pinRefs.current[0]?.focus(), 100);
+    }
+  };
+
+  const changePage = (direction) => {
+    const targetPage = currentPage + direction;
+    if (targetPage < 1 || targetPage > totalPages) return;
+
+    setCurrentPage(targetPage);
+    loadAttendance(targetPage);
+
+    if (gridRef.current) {
+      gridRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const requestCheckIn = async (personId) => {
+    const activePin = pin.join("");
+    if (activePin.length !== 6)
+      return alert("Please provide the 6-digit access pin.");
+    if (!org) return alert("Organization parameter context missing.");
+
+    setLoading(true);
     try {
       const response = await fetch(
-        `${API_BASE_URI}/org/attendance/request/${selectedOrg}/${finalPin}/${personId}`,
-        { method: "GET", headers: { "Content-Type": "application/json" } },
+        `${API_BASE_URI}/org/attendance/request/${org}/${activePin}/${personId}`,
+        {
+          method: "GET",
+          headers: { "Content-Type": "application/json" },
+        },
       );
       const data = await response.json();
 
       if (response.ok) {
         alert(data.message || "Check-in request sent successfully!");
-        fetchAttendanceRecords(currentPage, debouncedSearch);
+        loadAttendance();
       } else {
         alert(
           data.error || data.message || "Failed to submit check-in request.",
@@ -125,70 +189,26 @@ export default function PublicAttendancePortal() {
       console.error("Submission error:", error);
       alert("Connection error executing check-in request.");
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
-  };
-
-  // --- COMPONENT HANDLERS ---
-  const handleOrgDropdownChange = (e) => {
-    const val = e.target.value;
-    setSelectedOrg(val);
-    setPinDigits(["", "", "", "", "", ""]);
-    setPersonnel([]);
-    setIsSearchEnabled(false);
-    setSearchTerm("");
-
-    if (val) {
-      setTimeout(() => pinRefs[0].current?.focus(), 50);
-    }
-  };
-
-  const handlePinInput = (val, idx) => {
-    const cleanDigit = val.replace(/\D/g, ""); // Accept whole numbers only
-    const updatedDigits = [...pinDigits];
-    updatedDigits[idx] = cleanDigit.charAt(cleanDigit.length - 1) || "";
-    setPinDigits(updatedDigits);
-
-    // Dynamic next input autofocus rule
-    if (cleanDigit && idx < 5) {
-      pinRefs[idx + 1].current?.focus();
-    }
-  };
-
-  const handlePinKeyDown = (e, idx) => {
-    if (e.key === "Backspace" && !pinDigits[idx] && idx > 0) {
-      const updatedDigits = [...pinDigits];
-      updatedDigits[idx - 1] = ""; // Clear out preceding block
-      setPinDigits(updatedDigits);
-      pinRefs[idx - 1].current?.focus();
-    }
-  };
-
-  const handlePageShift = (direction) => {
-    const destination = currentPage + direction;
-    if (destination < 1 || destination > totalPages) return;
-    setCurrentPage(destination);
-    document
-      .getElementById("attendanceGrid")
-      ?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="portal-app-shell">
-      {/* Structural Page Loader Overlay */}
-      {isLoading && (
-        <div className="loader-overlay active">
-          <div className="spinner"></div>
-        </div>
-      )}
-
-      <header className="global-header">
+    <div className="portal-root">
+      {/* HEADER */}
+      <header className="portal-header">
         <div className="header-left">
-          <img src={avatarUrl} alt="Logo" className="logo" />
-          <h1>Public Attendance Portal</h1>
+          <div className="header-brand">
+            <img src={avatarUrl} alt="Logo" className="logo" />
+            <h1>Public Attendance Portal</h1>
+          </div>
+          <button className="theme-toggle-btn" onClick={toggleTheme}>
+            {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+          </button>
         </div>
       </header>
 
+      {/* MAIN CONTENT CONTAINER */}
       <main className="container">
         <div className="search-wrapper">
           <div className="controls-bar">
@@ -198,14 +218,13 @@ export default function PublicAttendancePortal() {
               placeholder="Search personnel by name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              disabled={!isSearchEnabled}
+              disabled={!searchUnlocked}
             />
 
             <select
-              id="orgSelect"
               className="org-select"
-              value={selectedOrg}
-              onChange={handleOrgDropdownChange}
+              value={org}
+              onChange={handleOrgChange}
             >
               <option value="">Select Organization</option>
               <option value="Visa">Visa</option>
@@ -215,42 +234,40 @@ export default function PublicAttendancePortal() {
 
             <button
               className="btn-primary"
-              disabled={selectedOrg === "" || pinDigits.join("").length !== 6}
-              onClick={() => fetchAttendanceRecords(1, debouncedSearch)}
+              onClick={() => loadAttendance(1)}
+              disabled={pin.join("").length !== 6 || !org}
             >
               Load Attendance
             </button>
           </div>
 
-          {/* Authorization PIN Drawer Control */}
-          <div className={`auth-drawer ${selectedOrg ? "open" : ""}`}>
+          {/* AUTH PIN DRAWER */}
+          <div className={`auth-drawer ${org ? "open" : ""}`}>
             <p className="auth-instruction">
               Enter 6-digit authorization pin to pull secure directory:
             </p>
             <div className="pin-digits-container">
-              {pinDigits.map((digit, idx) => (
+              {pin.map((digit, idx) => (
                 <input
                   key={idx}
+                  ref={(el) => (pinRefs.current[idx] = el)}
                   type="text"
-                  maxLength="1"
+                  maxLength={1}
                   className="pin-box"
                   value={digit}
-                  ref={pinRefs[idx]}
-                  onChange={(e) => handlePinInput(e.target.value, idx)}
-                  onKeyDown={(e) => handlePinKeyDown(e, idx)}
+                  onChange={(e) => handlePinChange(idx, e.target.value)}
+                  onKeyDown={(e) => handlePinKeyDown(idx, e)}
                 />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Dynamic Personnel Grid Layout */}
-        <div id="attendanceGrid" className="grid-container">
-          {personnel.length === 0 ? (
-            <p className="fallback-empty-msg">No personnel records found.</p>
-          ) : (
-            personnel.map((person) => (
-              <div className="person-card" key={person._id}>
+        {/* ATTENDANCE CARDS GRID */}
+        <div id="attendanceGrid" ref={gridRef} className="grid-container">
+          {staff.length > 0 ? (
+            staff.map((person) => (
+              <div key={person._id} className="person-card">
                 <div className="card-layout-split">
                   <div className="identity-block">
                     <div className="avatar-placeholder">
@@ -265,7 +282,9 @@ export default function PublicAttendancePortal() {
                   </div>
                   <div className="meta-tag-row">
                     <span
-                      className={`gender-tag ${person.gender === "M" ? "male" : "female"}`}
+                      className={`gender-tag ${
+                        person.gender === "M" ? "male" : "female"
+                      }`}
                     >
                       {person.gender === "M" ? "♂ Male" : "♀ Female"}
                     </span>
@@ -273,21 +292,33 @@ export default function PublicAttendancePortal() {
                 </div>
                 <button
                   className="action-checkin-btn"
-                  onClick={() => handleMarkPresent(person._id)}
+                  onClick={() => requestCheckIn(person._id)}
                 >
                   Mark Present
                 </button>
               </div>
             ))
+          ) : (
+            <p
+              style={{
+                color: "var(--text-muted)",
+                gridColumn: "1/-1",
+                textAlign: "center",
+                padding: "20px",
+              }}
+            >
+              No personnel records found. Select an organization and enter the
+              access pin.
+            </p>
           )}
         </div>
 
-        {/* Modular Footprint Pagination */}
+        {/* PAGINATION CONTROLS */}
         {totalPages > 1 && (
           <div className="pagination-container">
             <button
               className="btn-secondary"
-              onClick={() => handlePageShift(-1)}
+              onClick={() => changePage(-1)}
               disabled={currentPage === 1}
             >
               ← Previous
@@ -297,7 +328,7 @@ export default function PublicAttendancePortal() {
             </span>
             <button
               className="btn-secondary"
-              onClick={() => handlePageShift(1)}
+              onClick={() => changePage(1)}
               disabled={currentPage === totalPages}
             >
               Next →
@@ -306,13 +337,21 @@ export default function PublicAttendancePortal() {
         )}
       </main>
 
-      <footer className="portal-footer">
+      {/* LOADER OVERLAY */}
+      {loading && (
+        <div className="loader-overlay">
+          <div className="spinner"></div>
+        </div>
+      )}
+
+      {/* FOOTER */}
+      <footer>
         <p>
           © 2026 Attendance App. Created by <strong>Elikem</strong>.
         </p>
         <p>
           <a href="mailto:elikemejay@gmail.com">📧 Email</a> |{" "}
-          <a href="tel:0593320375"> 📞 Call</a>
+          <a href="tel:0593320375">📞 Call</a>
         </p>
         <div className="social-links">
           <a

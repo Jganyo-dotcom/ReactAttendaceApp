@@ -12,6 +12,9 @@ export default function PasskeyManager() {
   const [isConfigured, setIsConfigured] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
 
+  // Controls hiding the verification modal when using recovery flow
+  const [isBypassedForReset, setIsBypassedForReset] = useState(false);
+
   // Verification Gate Inputs
   const [verifyPin, setVerifyPin] = useState(["", "", "", "", "", ""]);
   const [verifyStatus, setVerifyStatus] = useState({
@@ -47,14 +50,14 @@ export default function PasskeyManager() {
         const response = await fetch(`${baseApi}api/passkey/status`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        const data = await response.json();
 
         if (!response.ok) {
-          // Passkey already exists (400 Bad Request) -> Lock behind verification gate
+          // Passkey exists -> Lock behind verification gate
           setIsConfigured(true);
           setIsVerified(false);
+          setActiveTab("change");
         } else {
-          // Passkey not configured yet (200 OK) -> Allow initial setup
+          // Passkey not configured yet -> Allow initial setup
           setIsConfigured(false);
           setIsVerified(true);
           setActiveTab("create");
@@ -72,7 +75,8 @@ export default function PasskeyManager() {
     if (tokenFromUrl) {
       setResetToken(tokenFromUrl);
       setActiveTab("reset");
-      setIsVerified(true);
+      setIsVerified(false);
+      setIsBypassedForReset(true); // Hide verification modal when token is present
       setCheckingStatus(false);
     } else {
       checkPasskeyStatus();
@@ -166,6 +170,7 @@ export default function PasskeyManager() {
 
     if (res.success) {
       setIsVerified(true);
+      setIsBypassedForReset(false);
       setFeedback({ type: "", message: "" });
     } else {
       setVerifyPin(["", "", "", "", "", ""]);
@@ -195,6 +200,7 @@ export default function PasskeyManager() {
     });
     if (res.success) {
       setIsConfigured(true);
+      setIsVerified(true);
       setActiveTab("change");
     }
   };
@@ -220,7 +226,12 @@ export default function PasskeyManager() {
   // Forgot Passkey Action
   const handleForgotSubmit = async (e) => {
     e.preventDefault();
-    await executeApiCall("api/passkey/forgot", { email: forgotEmail });
+    const res = await executeApiCall("api/passkey/forgot", {
+      email: forgotEmail,
+    });
+    if (res.success) {
+      setActiveTab("reset");
+    }
   };
 
   // Reset Passkey Action
@@ -236,6 +247,7 @@ export default function PasskeyManager() {
 
     if (res.success) {
       setResetNewCode(["", "", "", "", "", ""]);
+      setResetToken("");
     }
   };
 
@@ -252,8 +264,8 @@ export default function PasskeyManager() {
 
   return (
     <div className="passkey-container">
-      {/* VERIFICATION MODAL: Only shown if passkey exists AND user is not verified */}
-      {isConfigured && !isVerified && (
+      {/* VERIFICATION MODAL: Only shown if passkey exists AND user is neither verified nor in recovery bypass */}
+      {isConfigured && !isVerified && !isBypassedForReset && (
         <div className="verification-overlay">
           <div className="verification-card">
             <div
@@ -301,6 +313,26 @@ export default function PasskeyManager() {
                 />
               ))}
             </div>
+
+            {/* ESCAPE ROUTE TO FORGOT/RESET FLOW */}
+            <p
+              className="forgot-passkey-link"
+              style={{
+                marginTop: "20px",
+                textAlign: "center",
+                color: "var(--primary-color, #0284c7)",
+                cursor: "pointer",
+                fontSize: "0.9rem",
+                textDecoration: "underline",
+              }}
+              onClick={() => {
+                setIsBypassedForReset(true); // Dismisses the modal overlay
+                setActiveTab("forgot");
+                setFeedback({ type: "", message: "" });
+              }}
+            >
+              Forgot passkey? Reset via admin email
+            </p>
           </div>
         </div>
       )}
@@ -325,18 +357,20 @@ export default function PasskeyManager() {
           <div className={`alert-box ${feedback.type}`}>{feedback.message}</div>
         )}
 
-        {/* Show tabs only if passkey is already configured */}
+        {/* TAB NAVIGATION: "Change Code" is hidden unless verified */}
         {isConfigured && (
           <nav className="passkey-tabs">
-            <button
-              className={`tab-btn ${activeTab === "change" ? "active" : ""}`}
-              onClick={() => {
-                setActiveTab("change");
-                setFeedback({ type: "", message: "" });
-              }}
-            >
-              Change Code
-            </button>
+            {isVerified && (
+              <button
+                className={`tab-btn ${activeTab === "change" ? "active" : ""}`}
+                onClick={() => {
+                  setActiveTab("change");
+                  setFeedback({ type: "", message: "" });
+                }}
+              >
+                Change Code
+              </button>
+            )}
             <button
               className={`tab-btn ${activeTab === "forgot" ? "active" : ""}`}
               onClick={() => {
@@ -358,7 +392,7 @@ export default function PasskeyManager() {
           </nav>
         )}
 
-        {/* TAB: INITIAL SETUP (Shown if not configured) */}
+        {/* TAB: INITIAL SETUP */}
         {(!isConfigured || activeTab === "create") && (
           <form onSubmit={handleCreateSubmit}>
             <div className="form-group">
@@ -399,8 +433,8 @@ export default function PasskeyManager() {
           </form>
         )}
 
-        {/* TAB: CHANGE PASSKEY */}
-        {isConfigured && activeTab === "change" && (
+        {/* TAB: CHANGE PASSKEY (HIDDEN UNTIL VERIFIED) */}
+        {isConfigured && isVerified && activeTab === "change" && (
           <form onSubmit={handleChangeSubmit}>
             <div className="form-group">
               <label>Current 6-Digit Code</label>
