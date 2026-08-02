@@ -98,7 +98,7 @@ export default function SessionManagementPage() {
 
     triggerLoader(true, "Opening Session...");
     try {
-      const res = await fetch(`${baseApi}api/admin/create-session`, {
+      const res = await fetch(`${baseApi}api/create-session`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -170,7 +170,7 @@ export default function SessionManagementPage() {
     );
     try {
       const res = await fetch(
-        `${baseApi}api/admin/close-session/${sessionId}`,
+        `${baseApi}api/close-session/${sessionId}`,
         {
           method: "GET",
           headers: {
