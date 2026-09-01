@@ -225,34 +225,83 @@ label {
 
 .input-with-icon input {
   width: 100%;
-  padding: 14px 16px 14px 44px;
+  padding: 14px 44px 14px 44px;
   background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
   font-size: 0.95rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Keeps dark mode input background dark on focus */
 .input-with-icon input:focus {
   outline: none;
   border-color: #6366f1;
-  background: var(--bg-input) !important;
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
-.input-with-icon input:focus + .input-symbol {
+.input-with-icon input:focus ~ .input-symbol {
   color: #6366f1;
 }
 
-/* Chrome autofill dark mode text color fix */
+/* Eye Password Toggle Button */
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  z-index: 2;
+  transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  color: #6366f1;
+}
+
+.toggle-symbol {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dark mode typing background & contrast override (fixes hidden white password dots) */
+.dark-theme .input-with-icon input:focus,
+html.dark-theme .input-with-icon input:focus {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+.dark-theme .input-with-icon input:focus ~ .input-symbol,
+html.dark-theme .input-with-icon input:focus ~ .input-symbol {
+  color: #6366f1;
+}
+
+.dark-theme .input-with-icon input:focus ~ .password-toggle-btn,
+html.dark-theme .input-with-icon input:focus ~ .password-toggle-btn {
+  color: #475569;
+}
+
+/* Chrome autofill dark mode text color & background fix */
 .input-with-icon input:-webkit-autofill,
-.input-with-icon input:-webkit-autofill:hover,
-.input-with-icon input:-webkit-autofill:focus {
+.input-with-icon input:-webkit-autofill:hover {
   -webkit-text-fill-color: var(--text-primary) !important;
   -webkit-box-shadow: 0 0 0px 1000px var(--bg-input) inset !important;
   transition: background-color 5000s ease-in-out 0s;
+}
+
+.dark-theme .input-with-icon input:-webkit-autofill:focus,
+html.dark-theme .input-with-icon input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a !important;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
 }
 
 /* ==========================================================================
@@ -322,7 +371,7 @@ label {
 }
 
 /* ==========================================================================
-   5. KEYFRAME ANIMATIONS
+   5. KEYFRAME ANIMATIONS & DARK THEME OVERRIDES
    ========================================================================== */
 @keyframes authFadeIn {
   from {
@@ -344,4 +393,18 @@ label {
     transform: scale(1);
     opacity: 1;
   }
+}
+
+.dark-theme .marking-controls-card h2,
+.dark-theme .person-identity-name,
+.dark-theme .pagination-page-label,
+html.dark-theme .marking-controls-card h2,
+html.dark-theme .person-identity-name,
+html.dark-theme .pagination-page-label {
+  color: #f8fafc !important;
+}
+
+.dark-theme .marking-system-footnote-tag,
+html.dark-theme .marking-system-footnote-tag {
+  color: #38bdf8 !important;
 }

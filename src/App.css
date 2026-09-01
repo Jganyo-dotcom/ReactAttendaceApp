@@ -52,7 +52,8 @@ html.dark-theme,
 /* ==========================================================================
    1. CORE PAGE LAYOUT FRAMEWORKS & DASHBOARD HEADER
    ========================================================================== */
-html, body {
+html,
+body {
   background-color: var(--bg-root);
   color: var(--text-primary);
   margin: 0;
@@ -150,4 +151,3 @@ html, body {
   flex: 1;
   width: 100%;
 }
-

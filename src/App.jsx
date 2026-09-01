@@ -22,7 +22,6 @@ import MarkAttendance from "./pages/markAttendance";
 import SuperAdminDashboard from "./pages/SuperAdminDashboard";
 import AbsentPeople from "./pages/absentPeople";
 import Profilepage from "./pages/profile";
-import AttendanceScannerPage from "./pages/AttendanceScanner";
 import SessionManagementPage from "./pages/SessionManagement";
 import NewMembersHub from "./pages/NewMembersHub";
 import PublicAttendancePortal from "./pages/PublicAttendancePortal";
@@ -33,7 +32,6 @@ import PasskeyManager from "./pages/PasskeyManager";
 import "./App.css";
 import { baseApi } from "./utils/shared";
 
-// 1. Standalone Protected Layout declared OUTSIDE App component
 function ProtectedLayout({
   isAuthenticated,
   onSignOut,
@@ -84,16 +82,17 @@ function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
         onNavigate={(targetPath) => {
           setIsMenuOpen(false);
 
+          // Fixed route map keys to match corrected paths
           const routeMap = {
-            HomePage: "/landingPage",
+            HomePage: "/",
             mainPage: "/Admin_dashboard",
-            sessionM: "/sessionManagent",
+            sessionM: "/sessionManagement",
             peoplePage: "/AbsentPeople",
             MA: "/MarkAttendance",
-            approveAttendance: "/verifyAttendace",
-            qrCodePage: "/attandanceScanner",
+            approveAttendance: "/verifyAttendance",
+            qrCodePage: "/attendanceScanner",
             DoubleServicePage: "/stayedReport",
-            tend: "/attendaceReport",
+            tend: "/attendanceReport",
             followPage: "/AttendanceComparer",
             analysisPage: "/Analysis",
             newbee: "/newbies",
@@ -160,8 +159,9 @@ function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
                 className="theme-svg-icon"
               >
                 <circle cx="12" cy="12" r="5" />
+                {/* Fixed SVG coordinate typo */}
                 <path
-                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1-12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
                   strokeLinecap="round"
                 />
               </svg>
@@ -269,13 +269,11 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Global Theme State hoisted to App root
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem("theme");
     return savedTheme ? savedTheme === "dark" : false;
   });
 
-  // Synchronize theme classes on mount and updates
   useEffect(() => {
     const root = document.documentElement;
     if (isDarkMode) {
@@ -311,7 +309,8 @@ export default function App() {
       }
 
       try {
-        const res = await fetch(`${baseApi}api/verify-token`, {
+        const cleanBaseApi = baseApi.endsWith("/") ? baseApi : `${baseApi}/`;
+        const res = await fetch(`${cleanBaseApi}api/verify-token`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -357,9 +356,7 @@ export default function App() {
 
       <div className="app-core-viewport">
         <Routes>
-          <Route path="/" element={<Navigate to="/login" replace />} />
-
-          {/* Unprotected Routes */}
+          {/* Public Routes */}
           <Route
             path="/login"
             element={
@@ -370,16 +367,18 @@ export default function App() {
               )
             }
           />
-          <Route path="/landingPage" element={<LandingPage />} />
+          <Route path="/" element={<LandingPage />} />
           <Route path="/resetPassword" element={<ResetPassword />} />
-          <Route path="/publicAttendace" element={<PublicAttendancePortal />} />
-          <Route path="/ResetPassword" element={<ResetPassword />} />
+          <Route
+            path="/publicAttendance"
+            element={<PublicAttendancePortal />}
+          />
           <Route
             path="/SuperAdminDashboard"
             element={<SuperAdminDashboard />}
           />
 
-          {/* Grouped Protected Routes using Layout Route */}
+          {/* Protected Routes */}
           <Route
             element={
               <ProtectedLayout
@@ -392,23 +391,23 @@ export default function App() {
           >
             <Route path="/Admin_dashboard" element={<MainDashboard />} />
             <Route path="/rewards" element={<RewardPage />} />
-            <Route path="/attendaceReport" element={<AttendanceReport />} />
+            <Route path="/attendanceReport" element={<AttendanceReport />} />
             <Route path="/newbies" element={<NewMembersHub />} />
             <Route path="/me" element={<Profilepage />} />
-            <Route path="/verifyAttendace" element={<VerificationPanel />} />
+            <Route path="/verifyAttendance" element={<VerificationPanel />} />
             <Route
-              path="/sessionManagent"
+              path="/sessionManagement"
               element={<SessionManagementPage />}
             />
             <Route path="/PasskeyManager" element={<PasskeyManager />} />
             <Route path="/AbsentPeople" element={<AbsentPeople />} />
             <Route
-              path="/attandanceScanner"
+              path="/attendanceScanner"
               element={<AttendanceQrGenerator />}
             />
             <Route path="/database" element={<DatabasePage />} />
             <Route path="/MarkAttendance" element={<MarkAttendance />} />
-            <Route path="/StayedReport" element={<StayedReport />} />
+            <Route path="/stayedReport" element={<StayedReport />} />
             <Route
               path="/AttendanceComparer"
               element={<AttendanceComparer />}
@@ -416,6 +415,7 @@ export default function App() {
             <Route path="/Analysis" element={<AnalysisPage />} />
           </Route>
 
+          {/* Fallback */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>

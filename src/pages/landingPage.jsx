@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { Sun, Moon } from "lucide-react";
 import "../styles/landP.css";
 import Footer from "../components/footer";
 
-// Encapsulated data mock sets for reactive simulator engines
 const ORGANIZATION_MOCKS = {
   Teens: { total: 142, females: 88, males: 54, chart: [45, 65, 30] },
   Main: { total: 584, females: 312, males: 272, chart: [85, 40, 70] },
@@ -12,14 +12,13 @@ const ORGANIZATION_MOCKS = {
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [selectedOrg, setSelectedOrg] = useState("Main");
   const scrollRevealRefs = useRef([]);
 
-  // Capture reactive datasets for active dashboard preview selection
   const activeMetrics = ORGANIZATION_MOCKS[selectedOrg];
 
-  // 1. Kinetic Mouse Coordinates Spotlight Effect Tracker
   useEffect(() => {
     const handleGlobalMouseMove = (e) => {
       const cards = document.querySelectorAll(
@@ -38,7 +37,6 @@ export default function LandingPage() {
     return () => window.removeEventListener("mousemove", handleGlobalMouseMove);
   }, []);
 
-  // 2. Hardware Accelerated Scroll Animation Intersection Observer
   useEffect(() => {
     const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
 
@@ -46,7 +44,7 @@ export default function LandingPage() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("active");
-          observer.unobserve(entry.target); // Kill secondary evaluations once rendered active
+          observer.unobserve(entry.target);
         }
       });
     }, observerOptions);
@@ -65,69 +63,81 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="landing-page-root-wrapper">
-      {/* Top Fluid Glass Header Dispersion Bar */}
+    <div
+      className={`landing-page-root-wrapper ${isDarkMode ? "dark-theme" : "light-theme"}`}
+    >
       <header className="landing-site-header">
         <div className="landing-frame-container header-inner-flex">
           <div className="brand-group">
             <div className="logo-container">Ω</div>
             <h1>
-              Aura<span className="brand-accent-suffix">Sync</span>
+              Presence<span className="brand-accent-suffix">Pro</span>
             </h1>
           </div>
 
-          <button
-            className="mobile-nav-toggle"
-            onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-            aria-label="Toggle navigation viewport"
-          >
-            <span
-              style={{
-                transform: isMobileNavOpen
-                  ? "rotate(45deg) translate(5px, 5px)"
-                  : "none",
-              }}
-            ></span>
-            <span style={{ opacity: isMobileNavOpen ? 0 : 1 }}></span>
-            <span
-              style={{
-                transform: isMobileNavOpen
-                  ? "rotate(-45deg) translate(5px, -5px)"
-                  : "none",
-              }}
-            ></span>
-          </button>
+          <div className="header-right-actions">
+            <button
+              className="theme-toggle-btn"
+              onClick={() => setIsDarkMode(!isDarkMode)}
+              aria-label="Toggle theme mode"
+              title={
+                isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"
+              }
+            >
+              {isDarkMode ? (
+                <Sun size={24} className="theme-icon sun-icon" />
+              ) : (
+                <Moon size={24} className="theme-icon moon-icon" />
+              )}
+            </button>
 
-          <nav className={`nav-actions ${isMobileNavOpen ? "open" : ""}`}>
+            <nav className={`nav-actions ${isMobileNavOpen ? "open" : ""}`}>
+              <button
+                className="btn-secondary"
+                onClick={() => navigate("/login")}
+              >
+                Access Console
+              </button>
+              <button
+                className="btn-primary"
+                onClick={() => navigate("/register")}
+              >
+                Initialize
+              </button>
+            </nav>
+
             <button
-              className="btn-secondary"
-              style={{ "--btn-idx": "0" }}
-              onClick={() => navigate("/login")}
+              className="mobile-nav-toggle"
+              onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
+              aria-label="Toggle navigation viewport"
             >
-              Access Console
+              <span
+                style={{
+                  transform: isMobileNavOpen
+                    ? "rotate(45deg) translate(5px, 5px)"
+                    : "none",
+                }}
+              ></span>
+              <span style={{ opacity: isMobileNavOpen ? 0 : 1 }}></span>
+              <span
+                style={{
+                  transform: isMobileNavOpen
+                    ? "rotate(-45deg) translate(5px, -5px)"
+                    : "none",
+                }}
+              ></span>
             </button>
-            <button
-              className="btn-primary"
-              style={{ "--btn-idx": "1" }}
-              onClick={() => navigate("/register")}
-            >
-              Initialize Registry
-            </button>
-          </nav>
+          </div>
         </div>
       </header>
 
-      {/* Hero Split Section Design */}
       <section className="landing-frame-container">
         <div className="hero-split-grid">
           <div className="hero-text-block reveal" ref={addToRevealRefs}>
             <span className="announcement-pill">
               v2.4 Live Deployment Matrix
             </span>
-            <h2>
-              Next-Gen Ecosystem{" "}
-              <span className="gradient-text">Telemetry Logs</span> Registry
-            </h2>
+            <h2>Next-Gen Ecosystem</h2>
             <p>
               Consolidate distributed database frameworks, compile identity
               matrices, and evaluate attendance index ratios in clean,
@@ -149,7 +159,6 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Chrome Monitor Preview Interactive Mock Simulator */}
           <div
             className="dashboard-preview-window reveal"
             ref={addToRevealRefs}
@@ -211,7 +220,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Architecture Track Features Canvas */}
       <section className="landing-frame-container features-section-block">
         <div className="section-header-center reveal" ref={addToRevealRefs}>
           <span className="announcement-pill core-arch-pill">
@@ -239,8 +247,6 @@ export default function LandingPage() {
           </div>
           <div className="feature-showcase-card reveal" ref={addToRevealRefs}>
             <div className="icon-wrapper-box">📊</div>
-            /* Content Strategy Adjustment: Avoided bare comparison operators to
-            keep the XML safe */
             <h5>Telemetry Pipeline Audits</h5>
             <p>
               Isolate anomalies and track attendance across custom durations
@@ -249,6 +255,8 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }

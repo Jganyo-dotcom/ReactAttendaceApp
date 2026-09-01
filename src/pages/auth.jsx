@@ -1,28 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import toast from "react-hot-toast";
 import "../styles/auth.css";
-import { useNavigate, useLocation } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { baseApi } from "../utils/shared";
 
 export default function AuthPage() {
-  // UI States: 'login' or 'verify'
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [viewState, setViewState] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  // Form State Containers
   const [loginData, setLoginData] = useState({ email: "", password: "" });
   const [otpData, setOtpData] = useState({ otp: "" });
   const [pendingVerifyEmail, setPendingVerifyEmail] = useState("");
   const navigate = useNavigate();
-  const location = useLocation();
-
-  // 1. Make sure you call useNavigate at the top level of your component, like this:
-  // const navigate = useNavigate();
 
   const executeSessionOnboarding = (data, showToast = true) => {
-    // Save credentials to local storage
     localStorage.setItem("token", data.token);
     localStorage.setItem("user", JSON.stringify(data.safe_user || data.user));
     setIsAuthenticated(true);
@@ -30,13 +23,11 @@ export default function AuthPage() {
       toast.success("Account authenticated completely! Redirecting...");
     }
 
-    // 🟢 Just use standard setTimeout directly. No useEffect needed inside helper functions!
     setTimeout(() => {
       navigate("/Admin_dashboard");
     }, 800);
   };
 
-  // Generic input handlers
   const handleLoginChange = (e) => {
     const { id, value } = e.target;
     setLoginData((prev) => ({ ...prev, [id]: value }));
@@ -46,7 +37,6 @@ export default function AuthPage() {
     setOtpData({ otp: e.target.value.trim() });
   };
 
-  // Phase 1: Login Form Submission
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -64,15 +54,12 @@ export default function AuthPage() {
       const data = await res.json();
       setIsLoading(false);
 
-      // Check if system requires OTP loops
       if (data.otp === true) {
         setPendingVerifyEmail(loginData.email.trim());
         setViewState("verify");
         toast.error(
           "Account unverified. An active security OTP was routed to your email.",
-          {
-            duration: 5000,
-          },
+          { duration: 5000 },
         );
         return;
       }
@@ -90,7 +77,6 @@ export default function AuthPage() {
     }
   };
 
-  // Phase 2: OTP Verification Submission
   const handleVerifySubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -243,6 +229,7 @@ export default function AuthPage() {
                     </svg>
                     <input
                       id="email"
+                      type="email"
                       value={loginData.email}
                       onChange={handleLoginChange}
                       placeholder="name@company.com"
@@ -275,7 +262,7 @@ export default function AuthPage() {
                       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                     </svg>
                     <input
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       id="password"
                       value={loginData.password}
                       onChange={handleLoginChange}
@@ -284,6 +271,39 @@ export default function AuthPage() {
                       autoComplete="current-password"
                       disabled={isLoading}
                     />
+                    <button
+                      type="button"
+                      className="password-toggle-btn"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                      tabIndex={-1}
+                    >
+                      {showPassword ? (
+                        <svg
+                          className="toggle-symbol"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                          <line x1="1" y1="1" x2="23" y2="23" />
+                        </svg>
+                      ) : (
+                        <svg
+                          className="toggle-symbol"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      )}
+                    </button>
                   </div>
                 </div>
 
