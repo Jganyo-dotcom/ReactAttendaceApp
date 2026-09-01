@@ -1,5 +1,5 @@
 /* ==========================================================================
-   0. SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   0. SYSTEM DESIGN TOKENS
    ========================================================================== */
 :root {
   --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
@@ -10,9 +10,9 @@
   --bg-color: #f1f5f9;
   --panel-color: rgba(255, 255, 255, 0.85);
   --border-color: rgba(15, 23, 42, 0.08);
-  --text-primary: #1e293b; /* Soft charcoal instead of harsh black */
-  --text-secondary: #475569; /* Balanced slate */
-  --text-muted: #94a3b8; /* Subdued silver-slate */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
   --input-bg: #ffffff;
   --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
   --btn-text: #ffffff;
@@ -23,9 +23,9 @@
   --bg-color: #05070f;
   --panel-color: rgba(11, 15, 25, 0.65);
   --border-color: rgba(255, 255, 255, 0.05);
-  --text-primary: #f1f5f9; /* 🌟 Softer off-white (shaves off the blinding glare) */
-  --text-secondary: #cbd5e1; /* Comfortable reading gray */
-  --text-muted: #64748b; /* Low-contrast detail text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
   --input-bg: #0f172a;
   --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
   --btn-text: #030712;
@@ -43,8 +43,8 @@
 }
 
 .analysis-controls-card {
-  background: var(--panel-color); /* 🔄 Theme Adaptive */
-  border: 1px solid var(--border-color); /* 🔄 Theme Adaptive */
+  background: var(--panel-color);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 24px 32px;
   backdrop-filter: blur(24px);
@@ -56,14 +56,13 @@
 }
 
 .analysis-controls-card h2 {
-  color: var(--text-primary); /* 🔄 Adaptive Soft Text */
+  color: var(--text-primary);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 20px;
   transition: color 0.25s var(--transition-smooth);
 }
 
-/* Horizontal Responsive Actions Bar Scaffolding */
 .analysis-action-bar {
   display: flex;
   flex-direction: column;
@@ -88,17 +87,17 @@
 .date-input-group label {
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary); /* 🔄 Theme Adaptive */
+  color: var(--text-secondary);
   transition: color 0.25s var(--transition-smooth);
 }
 
 .date-input-group input[type="date"] {
   width: 100%;
   padding: 12px 16px;
-  background: var(--input-bg); /* 🔄 Theme Adaptive Inner Well */
+  background: var(--input-bg);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  color: var(--text-primary);
   font-size: 0.95rem;
   outline: none;
   transition:
@@ -114,15 +113,15 @@
 
 .btn-primary-analysis {
   padding: 12px 28px;
-  background: var(--brand-gradient); /* 🔄 Theme Adaptive */
+  background: var(--brand-gradient);
   border: none;
   border-radius: 8px;
-  color: var(--btn-text); /* 🔄 Flips contrast appropriately */
+  color: var(--btn-text);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  height: 47px; /* Aligns neatly with inputs on desktop */
+  height: 47px;
 }
 
 .btn-primary-analysis:hover:not(:disabled) {
@@ -131,15 +130,84 @@
 }
 
 /* ==========================================================================
-   2. PRODUCTION FLUID CHARTS SCATTER GRID SYSTEM
+   2. STAGED STREAM SECTIONS & KPI LAYOUT
+   ========================================================================== */
+.analytics-stream-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.analytics-section {
+  background: var(--panel-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.section-title {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.kpi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.kpi-card h4 {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.kpi-card.present .kpi-value {
+  color: #10b981;
+}
+.kpi-card.absent .kpi-value {
+  color: #ef4444;
+}
+.kpi-card.female .kpi-value {
+  color: #ec4899;
+}
+.kpi-card.male .kpi-value {
+  color: #3b82f6;
+}
+
+/* ==========================================================================
+   3. PRODUCTION FLUID CHARTS SCATTER GRID SYSTEM
    ========================================================================== */
 .charts-display-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
+  width: 100%;
 }
 
-/* Tablet split layout scale definitions */
 @media (min-width: 768px) {
   .charts-display-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -147,7 +215,7 @@
 }
 
 .chart-card-wrapper {
-  background: var(--panel-color); /* 🔄 Theme Adaptive */
+  background: var(--panel-color);
   border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 24px;
@@ -157,10 +225,17 @@
   transition:
     background-color 0.25s var(--transition-smooth),
     border-color 0.25s var(--transition-smooth);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chart-card-wrapper.full-width {
+  grid-column: 1 / -1;
+  align-items: stretch;
 }
 
 .chart-card-wrapper h3 {
-  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  color: var(--text-primary);
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -169,25 +244,113 @@
   transition: color 0.25s var(--transition-smooth);
 }
 
-/* Safe box containing canvas objects securely without overflow shifts */
 .chart-canvas-box {
   position: relative;
   width: 100%;
   max-width: 340px;
-  height: 340px; /* Enforces clean proportions */
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.demographics-stats-box {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.stat-row strong {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.duplicates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.duplicate-chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
 .analysis-empty-state {
   text-align: center;
   padding: 80px 24px;
-  border: 1px dashed var(--border-color); /* 🔄 Theme Adaptive dashed frame */
+  border: 1px dashed var(--border-color);
   border-radius: 16px;
-  color: var(--text-muted); /* 🔄 Theme Adaptive muted text */
+  color: var(--text-muted);
   font-size: 0.95rem;
   transition:
     color 0.25s var(--transition-smooth),
     border-color 0.25s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   4. STAGGERED ENTRANCE ANIMATIONS
+   ========================================================================== */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  opacity: 0;
+  animation: slideUp 0.6s var(--transition-smooth) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.22s;
+}
+.delay-3 {
+  animation-delay: 0.34s;
+}
+.delay-4 {
+  animation-delay: 0.46s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

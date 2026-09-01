@@ -43,6 +43,7 @@ export default function MainDashboard() {
     visaLevel: "",
     contact: "",
     isNewMember: false,
+    hasParentInChurch: false,
   });
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -68,6 +69,7 @@ export default function MainDashboard() {
       department: capitalise(formData.department),
       gender: formData.gender,
       isNewMember: formData.isNewMember,
+      hasParentInChurch: formData.hasParentInChurch,
     };
 
     const contact = formData.contact.trim();
@@ -97,6 +99,7 @@ export default function MainDashboard() {
       }
 
       toast.success(data.message || "Person created successfully!");
+
       setFormData({
         name: "",
         department: "",
@@ -104,6 +107,7 @@ export default function MainDashboard() {
         visaLevel: "",
         contact: "",
         isNewMember: false,
+        hasParentInChurch: false,
       });
     } catch (err) {
       console.error("Network handling execution issue:", err);
@@ -121,9 +125,25 @@ export default function MainDashboard() {
             <h2>➕ Create Person</h2>
 
             <form onSubmit={handleFormSubmit} className="form-card">
-              {formData.isNewMember && (
-                <div id="newMemberBanner" className="new-member-banner">
-                  ✨ Welcome! This person is marked as a New Member.
+              {(formData.isNewMember || formData.hasParentInChurch) && (
+                <div id="dynamicBanner" className="new-member-banner">
+                  {formData.isNewMember && formData.hasParentInChurch && (
+                    <span>
+                      ✨ Welcome! This person is a <strong>New Member</strong>{" "}
+                      and has <strong>Parents in the Church</strong>.
+                    </span>
+                  )}
+                  {formData.isNewMember && !formData.hasParentInChurch && (
+                    <span>
+                      ✨ Welcome! This person is marked as a{" "}
+                      <strong>New Member</strong>.
+                    </span>
+                  )}
+                  {!formData.isNewMember && formData.hasParentInChurch && (
+                    <span>
+                      👨‍👩‍👧 This person has <strong>Parents in the Church</strong>.
+                    </span>
+                  )}
                 </div>
               )}
 
@@ -200,18 +220,34 @@ export default function MainDashboard() {
                 />
               </div>
 
-              <div className="form-group toggle-container">
-                <label className="switch">
-                  <input
-                    type="checkbox"
-                    id="isNewMember"
-                    checked={formData.isNewMember}
-                    onChange={handleInputChange}
-                    disabled={isProcessing}
-                  />
-                  <span className="slider round"></span>
-                </label>
-                <span className="toggle-label">Is this a new member?</span>
+              <div className="toggles-group">
+                <div className="form-group toggle-container toggle-item">
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      id="isNewMember"
+                      checked={formData.isNewMember}
+                      onChange={handleInputChange}
+                      disabled={isProcessing}
+                    />
+                    <span className="slider round"></span>
+                  </label>
+                  <span className="toggle-label">New member?</span>
+                </div>
+
+                <div className="form-group toggle-container toggle-item">
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      id="hasParentInChurch"
+                      checked={formData.hasParentInChurch}
+                      onChange={handleInputChange}
+                      disabled={isProcessing}
+                    />
+                    <span className="slider round"></span>
+                  </label>
+                  <span className="toggle-label">Parents in church?</span>
+                </div>
               </div>
 
               <button
@@ -229,7 +265,6 @@ export default function MainDashboard() {
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      {/* High-contrast base track ring */}
                       <circle
                         cx="12"
                         cy="12"
@@ -237,7 +272,6 @@ export default function MainDashboard() {
                         stroke="rgba(0, 0, 0, 0.3)"
                         strokeWidth="3.5"
                       />
-                      {/* Bright spinning active segment */}
                       <path
                         d="M12 3a9 9 0 0 1 9 9"
                         stroke="#ffffff"

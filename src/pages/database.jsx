@@ -44,7 +44,7 @@ export default function DatabasePage() {
     }
   });
 
-  // Telemetry Metric Stats State Stores
+  // Telemetry Metric Stats State
   const [stats, setStats] = useState({ total: 0, females: 0, males: 0 });
   const [staffList, setStaffList] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -57,7 +57,7 @@ export default function DatabasePage() {
   const [activeModal, setActiveModal] = useState(null);
   const [selectedPerson, setSelectedPerson] = useState(null);
 
-  // Modal Form States
+  // Form States
   const [updateForm, setUpdateForm] = useState({
     id: "",
     name: "",
@@ -71,6 +71,8 @@ export default function DatabasePage() {
     name: "",
     email: "",
     dob: "",
+    isNewMember: false,
+    hasParentsInChurch: false,
   });
   const [reportForm, setReportForm] = useState({
     date: "",
@@ -78,7 +80,7 @@ export default function DatabasePage() {
     isSearching: false,
   });
 
-  // --- 1. CORE DATA FETCH PIPELINE ---
+  // --- Data Fetching ---
   const loadAttendance = useCallback(
     async (page = 1, search = "") => {
       setIsLoading(true);
@@ -122,7 +124,6 @@ export default function DatabasePage() {
     [token],
   );
 
-  // --- LIVE SEARCH DEBOUNCE EFFECT ---
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
       loadAttendance(currentPage, searchQuery.trim());
@@ -141,7 +142,7 @@ export default function DatabasePage() {
     setCurrentPage(1);
   };
 
-  // --- 2. DELETE RECORD INTERACTION MECHANICS ---
+  // --- Operations ---
   const handleDeleteUser = async (id, name) => {
     if (!token) return;
     const confirmed = window.confirm(
@@ -171,7 +172,7 @@ export default function DatabasePage() {
     }
   };
 
-  // --- 3. MODAL DISPATCHERS & FORM CAPTURING PIPELINES ---
+  // --- Modal Handlers ---
   const openUpdateModal = (person) => {
     setUpdateForm({
       id: person._id,
@@ -234,6 +235,8 @@ export default function DatabasePage() {
       name: person.name || "",
       email: person.email || "",
       dob: person.dob ? person.dob.split("T")[0] : "",
+      isNewMember: person.isNewMember || false,
+      hasParentsInChurch: person.isParentInChurch || false,
     });
     setActiveModal("sync");
   };
@@ -242,14 +245,29 @@ export default function DatabasePage() {
     e.preventDefault();
     setIsFormSubmitting(true);
     try {
-      const res = await fetch(`${baseApi}api/admin/sync/${syncForm.id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const queryParams = new URLSearchParams({
+        email: syncForm.email || "",
+        dob: syncForm.dob || "",
+        isNewMember: String(syncForm.isNewMember),
+        isParentInChurch: String(syncForm.hasParentsInChurch),
+      }).toString();
+
+      const res = await fetch(
+        `${baseApi}api/admin/update/${syncForm.id}/profile/dob?${queryParams}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            email: syncForm.email,
+            dob: syncForm.dob,
+            isNewMember: syncForm.isNewMember,
+            hasParentsInChurch: syncForm.hasParentsInChurch,
+          }),
         },
-        body: JSON.stringify({ email: syncForm.email, dob: syncForm.dob }),
-      });
+      );
       const data = await res.json();
       if (res.ok) {
         alert(data.message || "Data synchronized successfully!");
@@ -307,17 +325,14 @@ export default function DatabasePage() {
     setActiveModal("qr");
   };
 
-  // Helper function to render formatted attendance results
   const renderReportResults = () => {
     const data = reportForm.reportData;
-
     if (!data) return null;
 
     if (data.error) {
       return <div className="report-alert-card error">⚠️ {data.error}</div>;
     }
 
-    // Handles Full History array output
     if (Array.isArray(data.records)) {
       if (data.records.length === 0) {
         return (
@@ -373,7 +388,6 @@ export default function DatabasePage() {
       );
     }
 
-    // Handles Single Day summary object response
     return (
       <div className="report-single-summary">
         {data.summary || data.message ? (
@@ -389,92 +403,9 @@ export default function DatabasePage() {
 
   return (
     <div className="dashboard-view-wrapper">
-      {/* Inline styles for modal animation badges & report elements */}
-      <style>{`
-        .report-history-container {
-          margin-top: 15px;
-          text-align: left;
-        }
-        .report-subtitle {
-          color: #94a3b8;
-          font-size: 0.85rem;
-          margin-bottom: 10px;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-        }
-        .report-list-scroll {
-          max-height: 220px;
-          overflow-y: auto;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          padding-right: 4px;
-        }
-        .report-item-card {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          background: #090d16;
-          padding: 10px 14px;
-          border-radius: 6px;
-          border: 1px solid #1e293b;
-        }
-        .report-item-date {
-          font-size: 0.9rem;
-          color: #e2e8f0;
-          font-weight: 500;
-        }
-        .status-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 4px 10px;
-          border-radius: 20px;
-          font-size: 0.82rem;
-          font-weight: 600;
-        }
-        .present-badge {
-          background: rgba(16, 185, 129, 0.15);
-          color: #10b981;
-          border: 1px solid rgba(16, 185, 129, 0.4);
-        }
-        .absent-badge {
-          background: rgba(244, 63, 94, 0.15);
-          color: #f43f5e;
-          border: 1px solid rgba(244, 63, 94, 0.4);
-        }
-        .animated-icon {
-          display: inline-block;
-          font-weight: 900;
-          animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .meta-badge {
-          font-size: 0.72rem;
-          background: #3b82f6;
-          color: #ffffff;
-          padding: 2px 6px;
-          border-radius: 4px;
-        }
-        .report-alert-card {
-          padding: 12px;
-          border-radius: 6px;
-          font-size: 0.9rem;
-          margin-top: 10px;
-          text-align: left;
-        }
-        .report-alert-card.error { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .report-alert-card.info { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-        .report-alert-card.success { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-        
-        @keyframes badgePop {
-          0% { transform: scale(0); opacity: 0; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-      `}</style>
-
       <div className="dashboard-inner-scaffold">
         <main className="database-layout-panel">
-          {/* Header Title Section Grid Block Metrics */}
+          {/* Headline Stats Banner */}
           <div className="database-headline-banner">
             <h2 className="database-main-title">🗄️📊 Database</h2>
 
@@ -494,9 +425,9 @@ export default function DatabasePage() {
             </div>
           </div>
 
-          {/* Action Filter Inputs */}
+          {/* Controls Bar */}
           <div className="attendance-controls-bar">
-            <div style={{ display: "flex", flex: 1, gap: "12px" }}>
+            <div className="search-input-container">
               <input
                 type="text"
                 id="searchInput"
@@ -514,7 +445,7 @@ export default function DatabasePage() {
             </button>
           </div>
 
-          {/* Core Table */}
+          {/* Registry Data Table */}
           {isLoading ? (
             <div className="loading-fallback">
               Searching database records...
@@ -530,16 +461,13 @@ export default function DatabasePage() {
                       <th>Department</th>
                       {user?.org !== "Teens" && <th>Level</th>}
                       <th>Contact</th>
-                      <th style={{ textAlign: "center" }}>Actions</th>
+                      <th className="th-actions">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {staffList.map((person) => (
                       <tr key={person._id}>
-                        <td
-                          data-label="Name"
-                          style={{ fontWeight: "600", color: "#ffffff" }}
-                        >
+                        <td data-label="Name" className="cell-name">
                           {person.name || "—"}
                         </td>
                         <td data-label="Gender">
@@ -559,10 +487,7 @@ export default function DatabasePage() {
                           <td data-label="Level">{person.level || "—"}</td>
                         )}
 
-                        <td
-                          data-label="Contact"
-                          style={{ fontFamily: "monospace" }}
-                        >
+                        <td data-label="Contact" className="cell-contact">
                           {person.contact || "—"}
                         </td>
 
@@ -644,7 +569,7 @@ export default function DatabasePage() {
             </div>
           )}
 
-          {/* WINDOW A: Update Profile Modal */}
+          {/* UPDATE PROFILE MODAL */}
           {activeModal === "update" && (
             <div className="modal-backdrop-blur-overlay">
               <div className="modal-window-card">
@@ -742,7 +667,7 @@ export default function DatabasePage() {
                       }
                     />
                   </label>
-                  <div className="modal-footer-action-row">
+                  <div className="modal-footer-action-row update-footer-actions">
                     <button
                       type="submit"
                       className="btn-action-blue"
@@ -756,7 +681,7 @@ export default function DatabasePage() {
             </div>
           )}
 
-          {/* WINDOW B: Sync Modal */}
+          {/* SYNC MEMBER MODAL */}
           {activeModal === "sync" && (
             <div className="modal-backdrop-blur-overlay">
               <div className="modal-window-card">
@@ -768,9 +693,22 @@ export default function DatabasePage() {
                 </span>
                 <h3>Synchronize Member Data</h3>
                 <p>
-                  Target Member: <strong>{syncForm.name}</strong>
+                  Target Member ID: <strong>{syncForm.id}</strong>
                 </p>
                 <form onSubmit={handleSyncSubmit}>
+                  <label>
+                    Full Name
+                    <input
+                      type="text"
+                      value={syncForm.name}
+                      onChange={(e) =>
+                        setSyncForm({ ...syncForm, name: e.target.value })
+                      }
+                      placeholder="Full Name"
+                      required
+                    />
+                  </label>
+
                   <label>
                     Email Address
                     <input
@@ -779,9 +717,10 @@ export default function DatabasePage() {
                       onChange={(e) =>
                         setSyncForm({ ...syncForm, email: e.target.value })
                       }
-                      required
+                      placeholder="Email Address"
                     />
                   </label>
+
                   <label>
                     Date of Birth
                     <input
@@ -790,16 +729,50 @@ export default function DatabasePage() {
                       onChange={(e) =>
                         setSyncForm({ ...syncForm, dob: e.target.value })
                       }
-                      required
                     />
                   </label>
-                  <div className="modal-footer-action-row">
+
+                  <div className="toggle-row">
+                    <span className="toggle-label-text">New Member Status</span>
+                    <label className="toggle-switch">
+                      <input
+                        type="checkbox"
+                        checked={syncForm.isNewMember}
+                        onChange={(e) =>
+                          setSyncForm({
+                            ...syncForm,
+                            isNewMember: e.target.checked,
+                          })
+                        }
+                      />
+                      <span className="slider"></span>
+                    </label>
+                  </div>
+
+                  <div className="toggle-row">
+                    <span className="toggle-label-text">Parents in Church</span>
+                    <label className="toggle-switch">
+                      <input
+                        type="checkbox"
+                        checked={syncForm.hasParentsInChurch}
+                        onChange={(e) =>
+                          setSyncForm({
+                            ...syncForm,
+                            hasParentsInChurch: e.target.checked,
+                          })
+                        }
+                      />
+                      <span className="slider"></span>
+                    </label>
+                  </div>
+
+                  <div className="modal-footer-action-row sync-footer-actions">
                     <button
                       type="submit"
                       className="btn-action-emerald"
                       disabled={isFormSubmitting}
                     >
-                      Execute Sync
+                      {isFormSubmitting ? "Syncing..." : "Execute Sync"}
                     </button>
                     <button
                       type="button"
@@ -814,7 +787,7 @@ export default function DatabasePage() {
             </div>
           )}
 
-          {/* WINDOW C: History Report Modal */}
+          {/* ATTENDANCE REPORT MODAL */}
           {activeModal === "report" && (
             <div className="modal-backdrop-blur-overlay">
               <div className="modal-window-card">
@@ -828,6 +801,7 @@ export default function DatabasePage() {
                 <p>
                   Member: <strong>{selectedPerson?.name}</strong>
                 </p>
+
                 <label>
                   Filter Date (Optional for full history)
                   <input
@@ -838,35 +812,37 @@ export default function DatabasePage() {
                     }
                   />
                 </label>
-                <div
-                  className="modal-footer-action-row"
-                  style={{ marginBottom: "15px" }}
-                >
+
+                <div className="modal-footer-action-row report-actions-top">
                   <button
-                    className="btn-action-blue"
+                    type="button"
+                    className="btn-action-amber"
                     onClick={() => handleCheckReport("single")}
+                    disabled={reportForm.isSearching}
                   >
-                    Check Single Date
+                    {reportForm.isSearching ? "Searching..." : "Check Date"}
                   </button>
                   <button
-                    className="btn-action-slate"
-                    onClick={() => handleCheckReport("full")}
+                    type="button"
+                    className="btn-action-blue"
+                    onClick={() => handleCheckReport("history")}
+                    disabled={reportForm.isSearching}
                   >
-                    View Full History
+                    {reportForm.isSearching ? "Searching..." : "Full History"}
                   </button>
                 </div>
+
                 {reportForm.isSearching && (
-                  <p>🔄 Loading attendance ledger...</p>
+                  <p className="loading-ledger-text">
+                    🔄 Loading attendance ledger...
+                  </p>
                 )}
 
-                {/* Structured UI rendering instead of raw JSON */}
                 {renderReportResults()}
 
-                <div
-                  className="modal-footer-action-row"
-                  style={{ marginTop: "15px" }}
-                >
+                <div className="modal-footer-action-row report-actions-bottom">
                   <button
+                    type="button"
                     className="btn-action-slate"
                     onClick={() => setActiveModal(null)}
                   >
@@ -877,13 +853,10 @@ export default function DatabasePage() {
             </div>
           )}
 
-          {/* WINDOW D: QR Generator Modal */}
-          {activeModal === "qr" && (
+          {/* QR CODE MODAL */}
+          {activeModal === "qr" && selectedPerson && (
             <div className="modal-backdrop-blur-overlay">
-              <div
-                className="modal-window-card"
-                style={{ textAlign: "center" }}
-              >
+              <div className="modal-window-card qr-modal-card">
                 <span
                   className="close-corner-btn"
                   onClick={() => setActiveModal(null)}
@@ -891,20 +864,14 @@ export default function DatabasePage() {
                   ×
                 </span>
                 <h3>Member QR Code</h3>
-                <p style={{ marginBottom: "20px" }}>
-                  Member: <strong>{selectedPerson?.name}</strong>
+                <p className="qr-member-label">
+                  Member: <strong>{selectedPerson.name}</strong>
                 </p>
-                <div
-                  style={{
-                    display: "inline-block",
-                    padding: "10px",
-                    background: "#090d16",
-                    borderRadius: "8px",
-                  }}
-                >
+
+                <div className="qr-code-wrapper">
                   <QRCodeSVG
                     value={JSON.stringify({
-                      id: selectedPerson?._id,
+                      id: selectedPerson._id,
                       secureVerificationCode: "neural_sys_authenticated",
                     })}
                     size={220}
@@ -914,11 +881,10 @@ export default function DatabasePage() {
                     includeMargin={true}
                   />
                 </div>
-                <div
-                  className="modal-footer-action-row"
-                  style={{ marginTop: "20px" }}
-                >
+
+                <div className="modal-footer-action-row qr-footer-actions">
                   <button
+                    type="button"
                     className="btn-action-slate wide-btn"
                     onClick={() => setActiveModal(null)}
                   >

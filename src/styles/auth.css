@@ -1,38 +1,5 @@
 /* ==========================================================================
-   0. INTEGRATED SYSTEM DESIGN TOKENS (Tied to your useEffect)
-   ========================================================================== */
-:root {
-  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ☀️ Light Mode Theme Layer */
-.light-theme {
-  --bg-page: #f1f5f9;
-  --bg-panel: #ffffff;
-  --bg-input: #ffffff;
-  --text-primary: #1e293b;         /* Soft charcoal instead of harsh black */
-  --text-secondary: #475569;       /* Deep gray for readable body text */
-  --text-muted: #94a3b8;           /* Subdued secondary tones */
-  --border-color: rgba(15, 23, 42, 0.08);
-  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
-  --btn-text: #ffffff;
-}
-
-/* 🌙 Dark Mode Theme Layer */
-.dark-theme {
-  --bg-page: #05070f;
-  --bg-panel: #090d16;
-  --bg-input: #0f172a;
-  --text-primary: #f8fafc;         /* 🌟 Premium off-white eliminates sharp glare */
-  --text-secondary: #cbd5e1;       /* Comfortable reading text */
-  --text-muted: #64748b;           /* Muted support copy */
-  --border-color: rgba(255, 255, 255, 0.06);
-  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
-  --btn-text: #030712;
-}
-
-/* ==========================================================================
-   1. CORE PAGE LAYOUT FRAMEWORKS
+   1. AUTH PAGE LAYOUT FRAMEWORK
    ========================================================================== */
 .auth-page-container {
   display: flex;
@@ -41,17 +8,20 @@
   background-color: var(--bg-page);
   color: var(--text-primary);
   overflow-x: hidden;
-  transition: background-color 0.3s var(--transition-smooth), color 0.3s var(--transition-smooth);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
 }
 
-/* Brand Panel (Left Side Desktop) */
 .auth-brand-side {
   position: relative;
   flex: 1;
   display: none;
   background-color: var(--bg-panel);
   border-right: 1px solid var(--border-color);
-  transition: background-color 0.3s var(--transition-smooth), border-color 0.3s var(--transition-smooth);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    border-color 0.3s var(--transition-smooth);
 }
 
 @media (min-width: 1024px) {
@@ -109,7 +79,6 @@
   transition: color 0.3s var(--transition-smooth);
 }
 
-/* Form Panel Structure */
 .auth-form-side {
   flex: 1;
   display: flex;
@@ -157,7 +126,6 @@
   animation: slowRotate 24s linear infinite;
 }
 
-/* State-driven interactive animations */
 .brand-symbol-svg.is-processing .outer-ring {
   animation: fastRotate 2s linear infinite;
   stroke: #22d3ee;
@@ -168,13 +136,21 @@
 }
 
 @keyframes slowRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes fastRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes radialPulse {
@@ -190,7 +166,7 @@
 }
 
 /* ==========================================================================
-   3. GEOMETRIC INPUT GRID CONTROLS
+   3. GEOMETRIC INPUT GRID CONTROLS & VISIBILITY FIXES
    ========================================================================== */
 .auth-title-group {
   margin-bottom: 32px;
@@ -244,6 +220,7 @@ label {
   color: var(--text-muted);
   pointer-events: none;
   transition: color 0.2s ease;
+  z-index: 1;
 }
 
 .input-with-icon input {
@@ -252,20 +229,30 @@ label {
   background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: var(--text-primary);
+  color: var(--text-primary) !important;
   font-size: 0.95rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Keeps dark mode input background dark on focus */
 .input-with-icon input:focus {
   outline: none;
   border-color: #6366f1;
-  background: var(--bg-page);
+  background: var(--bg-input) !important;
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
 }
 
 .input-with-icon input:focus + .input-symbol {
   color: #6366f1;
+}
+
+/* Chrome autofill dark mode text color fix */
+.input-with-icon input:-webkit-autofill,
+.input-with-icon input:-webkit-autofill:hover,
+.input-with-icon input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-input) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* ==========================================================================
@@ -285,7 +272,11 @@ label {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.1s ease, filter 0.2s ease, background 0.3s var(--transition-smooth), color 0.3s var(--transition-smooth);
+  transition:
+    transform 0.1s ease,
+    filter 0.2s ease,
+    background 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
   margin-top: 12px;
 }
 
@@ -322,16 +313,16 @@ label {
 
 .forgot-link {
   font-size: 0.825rem;
-  color: #6366f1; /* Changed to use brand primary accent for safe accessibility on diverse backdrops */
+  color: #6366f1;
   text-decoration: none;
 }
 
 .dark-theme .forgot-link {
-  color: #22d3ee; /* Keeps cyan variant link context locked strictly to dark panel states */
+  color: #22d3ee;
 }
 
 /* ==========================================================================
-   5. TIMELINE MOTIONS
+   5. KEYFRAME ANIMATIONS
    ========================================================================== */
 @keyframes authFadeIn {
   from {
@@ -341,5 +332,16 @@ label {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes whatsappPop {
+  from {
+    transform: scale(0.65);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }

@@ -432,3 +432,17 @@
     transform: rotate(360deg);
   }
 }
+
+.dark-theme .marking-controls-card h2,
+.dark-theme .person-identity-name,
+.dark-theme .pagination-page-label,
+html.dark-theme .marking-controls-card h2,
+html.dark-theme .person-identity-name,
+html.dark-theme .pagination-page-label {
+  color: #f8fafc !important;
+}
+
+.dark-theme .marking-system-footnote-tag,
+html.dark-theme .marking-system-footnote-tag {
+  color: #38bdf8 !important; /* Brighter accent for visibility on dark backgrounds */
+}

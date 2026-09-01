@@ -2,15 +2,12 @@ import React, { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import "../styles/auth.css";
 import { useNavigate, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { baseApi } from "../utils/shared";
-
-
-
-
 
 export default function AuthPage() {
   // UI States: 'login' or 'verify'
-   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [viewState, setViewState] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -19,11 +16,7 @@ export default function AuthPage() {
   const [otpData, setOtpData] = useState({ otp: "" });
   const [pendingVerifyEmail, setPendingVerifyEmail] = useState("");
   const navigate = useNavigate();
-const location = useLocation();
-
-
-
-
+  const location = useLocation();
 
   // 1. Make sure you call useNavigate at the top level of your component, like this:
   // const navigate = useNavigate();
@@ -96,7 +89,6 @@ const location = useLocation();
       toast.error("Login connection failed! Check your server status.");
     }
   };
-  
 
   // Phase 2: OTP Verification Submission
   const handleVerifySubmit = async (e) => {
@@ -264,9 +256,12 @@ const location = useLocation();
                 <div className="input-group">
                   <div className="label-row">
                     <label htmlFor="password">Password</label>
-                    <a href="#forgot" className="footer-link-hover forgot-link">
+                    <Link
+                      to="/ResetPassword"
+                      className="footer-link-hover forgot-link"
+                    >
                       Forgot?
-                    </a>
+                    </Link>
                   </div>
                   <div className="input-with-icon">
                     <svg

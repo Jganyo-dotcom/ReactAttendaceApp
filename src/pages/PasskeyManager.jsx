@@ -23,7 +23,7 @@ export default function PasskeyManager() {
   });
   const verifyRefs = useRef([]);
 
-  // Active Panel Tab: 'change' | 'create' | 'forgot' | 'reset'
+  // Active Panel Tab: 'change' | 'create' | 'forgot' | 'reset' | 'update-email'
   const [activeTab, setActiveTab] = useState("change");
 
   // Form Field States
@@ -31,11 +31,13 @@ export default function PasskeyManager() {
   const [feedback, setFeedback] = useState({ type: "", message: "" });
 
   const [createCode, setCreateCode] = useState(["", "", "", "", "", ""]);
+  const [createEmail, setCreateEmail] = useState("");
   const [changeOldCode, setChangeOldCode] = useState(["", "", "", "", "", ""]);
   const [changeNewCode, setChangeNewCode] = useState(["", "", "", "", "", ""]);
   const [forgotEmail, setForgotEmail] = useState("");
   const [resetToken, setResetToken] = useState("");
   const [resetNewCode, setResetNewCode] = useState(["", "", "", "", "", ""]);
+  const [newRecoveryEmail, setNewRecoveryEmail] = useState("");
 
   const createRefs = useRef([]);
   const changeOldRefs = useRef([]);
@@ -193,10 +195,11 @@ export default function PasskeyManager() {
   const handleCreateSubmit = async (e) => {
     e.preventDefault();
     const code = createCode.join("");
-    if (code.length !== 6) return;
+    if (code.length !== 6 || !createEmail) return;
 
     const res = await executeApiCall("api/passkey/create", {
       accessCode: code,
+      email: createEmail,
     });
     if (res.success) {
       setIsConfigured(true);
@@ -220,6 +223,20 @@ export default function PasskeyManager() {
     if (res.success) {
       setChangeOldCode(["", "", "", "", "", ""]);
       setChangeNewCode(["", "", "", "", "", ""]);
+    }
+  };
+
+  // Update Email Action (after passkey access verification)
+  const handleUpdateEmailSubmit = async (e) => {
+    e.preventDefault();
+    if (!newRecoveryEmail) return;
+
+    const res = await executeApiCall("api/passkey/update-email", {
+      email: newRecoveryEmail,
+    });
+
+    if (res.success) {
+      setNewRecoveryEmail("");
     }
   };
 
@@ -357,19 +374,30 @@ export default function PasskeyManager() {
           <div className={`alert-box ${feedback.type}`}>{feedback.message}</div>
         )}
 
-        {/* TAB NAVIGATION: "Change Code" is hidden unless verified */}
+        {/* TAB NAVIGATION: "Change Code" & "Update Email" are hidden unless verified */}
         {isConfigured && (
           <nav className="passkey-tabs">
             {isVerified && (
-              <button
-                className={`tab-btn ${activeTab === "change" ? "active" : ""}`}
-                onClick={() => {
-                  setActiveTab("change");
-                  setFeedback({ type: "", message: "" });
-                }}
-              >
-                Change Code
-              </button>
+              <>
+                <button
+                  className={`tab-btn ${activeTab === "change" ? "active" : ""}`}
+                  onClick={() => {
+                    setActiveTab("change");
+                    setFeedback({ type: "", message: "" });
+                  }}
+                >
+                  Change Code
+                </button>
+                <button
+                  className={`tab-btn ${activeTab === "update-email" ? "active" : ""}`}
+                  onClick={() => {
+                    setActiveTab("update-email");
+                    setFeedback({ type: "", message: "" });
+                  }}
+                >
+                  Update Email
+                </button>
+              </>
             )}
             <button
               className={`tab-btn ${activeTab === "forgot" ? "active" : ""}`}
@@ -395,6 +423,18 @@ export default function PasskeyManager() {
         {/* TAB: INITIAL SETUP */}
         {(!isConfigured || activeTab === "create") && (
           <form onSubmit={handleCreateSubmit}>
+            <div className="form-group">
+              <label>Admin Recovery Email</label>
+              <input
+                type="email"
+                required
+                className="form-control"
+                placeholder="admin@organization.com"
+                value={createEmail}
+                onChange={(e) => setCreateEmail(e.target.value)}
+              />
+            </div>
+
             <div className="form-group">
               <label>Set 6-Digit Organization Passkey</label>
               <div className="pin-input-group">
@@ -426,7 +466,9 @@ export default function PasskeyManager() {
             <button
               type="submit"
               className="btn-submit"
-              disabled={loading || createCode.join("").length !== 6}
+              disabled={
+                loading || createCode.join("").length !== 6 || !createEmail
+              }
             >
               {loading ? "Initializing..." : "Initialize Passkey"}
             </button>
@@ -502,6 +544,31 @@ export default function PasskeyManager() {
               }
             >
               {loading ? "Updating..." : "Update Passkey"}
+            </button>
+          </form>
+        )}
+
+        {/* TAB: UPDATE RECOVERY EMAIL (HIDDEN UNTIL VERIFIED) */}
+        {isConfigured && isVerified && activeTab === "update-email" && (
+          <form onSubmit={handleUpdateEmailSubmit}>
+            <div className="form-group">
+              <label>New Recovery Email Address</label>
+              <input
+                type="email"
+                required
+                className="form-control"
+                placeholder="newadmin@organization.com"
+                value={newRecoveryEmail}
+                onChange={(e) => setNewRecoveryEmail(e.target.value)}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn-submit"
+              disabled={loading || !newRecoveryEmail}
+            >
+              {loading ? "Updating Email..." : "Update Recovery Email"}
             </button>
           </form>
         )}

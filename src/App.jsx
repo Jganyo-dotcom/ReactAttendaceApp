@@ -6,8 +6,10 @@ import {
   Route,
   Navigate,
   useNavigate,
+  Outlet,
 } from "react-router-dom";
 import AuthPage from "./pages/auth";
+import ResetPassword from "./pages/ResetPassword";
 import MainDashboard from "./pages/admindashboard";
 import ResponsiveMenu from "./components/ResponsiveMenu";
 import AnalysisPage from "./pages/analysis";
@@ -21,7 +23,6 @@ import SuperAdminDashboard from "./pages/SuperAdminDashboard";
 import AbsentPeople from "./pages/absentPeople";
 import Profilepage from "./pages/profile";
 import AttendanceScannerPage from "./pages/AttendanceScanner";
-import ResetPasswordPage from "./pages/ResetPassword";
 import SessionManagementPage from "./pages/SessionManagement";
 import NewMembersHub from "./pages/NewMembersHub";
 import PublicAttendancePortal from "./pages/PublicAttendancePortal";
@@ -32,33 +33,36 @@ import PasskeyManager from "./pages/PasskeyManager";
 import "./App.css";
 import { baseApi } from "./utils/shared";
 
-function DashboardLayout({ children, onSignOut }) {
+// 1. Standalone Protected Layout declared OUTSIDE App component
+function ProtectedLayout({
+  isAuthenticated,
+  onSignOut,
+  isDarkMode,
+  toggleTheme,
+}) {
+  const token = localStorage.getItem("token");
+
+  if (!isAuthenticated && !token) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <DashboardLayout
+      onSignOut={onSignOut}
+      isDarkMode={isDarkMode}
+      toggleTheme={toggleTheme}
+    >
+      <Outlet />
+    </DashboardLayout>
+  );
+}
+
+function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAvatarLoaded, setIsAvatarLoaded] = useState(false);
   const [isAvatarExpanded, setIsAvatarExpanded] = useState(false);
 
-  // Initialize theme from localStorage
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme ? savedTheme === "dark" : true;
-  });
-
-  // Theme effect
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDarkMode) {
-      root.classList.add("dark-theme");
-      root.classList.remove("light-theme");
-      localStorage.setItem("theme", "dark");
-    } else {
-      root.classList.add("light-theme");
-      root.classList.remove("dark-theme");
-      localStorage.setItem("theme", "light");
-    }
-  }, [isDarkMode]);
-
-  // Pull logged-in user data
   const savedUserString = localStorage.getItem("user");
   const savedUser = savedUserString ? JSON.parse(savedUserString) : null;
 
@@ -72,11 +76,10 @@ function DashboardLayout({ children, onSignOut }) {
 
   return (
     <div className="dashboard-layout-root">
-      {/* Sidebar Navigation */}
       <ResponsiveMenu
         isOpen={isMenuOpen}
         isDarkMode={isDarkMode}
-        setIsDarkMode={setIsDarkMode}
+        setIsDarkMode={toggleTheme}
         onClose={() => setIsMenuOpen(false)}
         onNavigate={(targetPath) => {
           setIsMenuOpen(false);
@@ -96,8 +99,8 @@ function DashboardLayout({ children, onSignOut }) {
             newbee: "/newbies",
             database: "/database",
             profilePage: "/me",
-            rewardPage:"/rewards",
-            passkey:"/PasskeyManager",
+            rewardPage: "/rewards",
+            passkey: "/PasskeyManager",
             aboutPage: "/about",
           };
 
@@ -109,6 +112,7 @@ function DashboardLayout({ children, onSignOut }) {
         }}
         onSignOut={() => {
           onSignOut();
+          navigate("/login", { replace: true });
         }}
         onDeleteAccount={() => {
           if (
@@ -121,7 +125,6 @@ function DashboardLayout({ children, onSignOut }) {
         }}
       />
 
-      {/* Global Header */}
       <header className="dashboard-global-header">
         <div className="header-left">
           <img
@@ -143,7 +146,7 @@ function DashboardLayout({ children, onSignOut }) {
         <div className="header-right">
           <button
             className="theme-toggle-header-btn"
-            onClick={() => setIsDarkMode(!isDarkMode)}
+            onClick={toggleTheme}
             aria-label={
               isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"
             }
@@ -158,7 +161,7 @@ function DashboardLayout({ children, onSignOut }) {
               >
                 <circle cx="12" cy="12" r="5" />
                 <path
-                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                  d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1-12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
                   strokeLinecap="round"
                 />
               </svg>
@@ -200,7 +203,6 @@ function DashboardLayout({ children, onSignOut }) {
         </div>
       </header>
 
-      {/* Avatar Lightbox */}
       {isAvatarExpanded && (
         <div
           className="avatar-lightbox-overlay"
@@ -267,14 +269,36 @@ export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Clear session helper
+  // Global Theme State hoisted to App root
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
+    return savedTheme ? savedTheme === "dark" : false;
+  });
+
+  // Synchronize theme classes on mount and updates
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDarkMode) {
+      root.classList.add("dark-theme");
+      root.classList.remove("light-theme");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.add("light-theme");
+      root.classList.remove("dark-theme");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDarkMode]);
+
+  const toggleTheme = () => {
+    setIsDarkMode((prev) => !prev);
+  };
+
   const handleSignOut = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setIsAuthenticated(false);
   };
 
-  // Global session verification
   useEffect(() => {
     const verifySession = async () => {
       const token = localStorage.getItem("token");
@@ -327,27 +351,15 @@ export default function App() {
     );
   }
 
-  // Wrapper for all authenticated pages
-  const ProtectedRoute = ({ children }) => {
-    const token = localStorage.getItem("token");
-    if (!isAuthenticated && !token) {
-      return <Navigate to="/login" replace />;
-    }
-    return (
-      <DashboardLayout onSignOut={handleSignOut}>{children}</DashboardLayout>
-    );
-  };
-
   return (
     <BrowserRouter>
       <Toaster position="top-center" reverseOrder={false} />
 
       <div className="app-core-viewport">
         <Routes>
-          {/* Default Route */}
           <Route path="/" element={<Navigate to="/login" replace />} />
 
-          {/* Unprotected / Auth Routes */}
+          {/* Unprotected Routes */}
           <Route
             path="/login"
             element={
@@ -359,136 +371,51 @@ export default function App() {
             }
           />
           <Route path="/landingPage" element={<LandingPage />} />
-          <Route path="/resetPassword" element={<ResetPasswordPage />} />
+          <Route path="/resetPassword" element={<ResetPassword />} />
           <Route path="/publicAttendace" element={<PublicAttendancePortal />} />
+          <Route path="/ResetPassword" element={<ResetPassword />} />
           <Route
             path="/SuperAdminDashboard"
             element={<SuperAdminDashboard />}
           />
 
-          {/* Protected Routes */}
+          {/* Grouped Protected Routes using Layout Route */}
           <Route
-            path="/Admin_dashboard"
             element={
-              <ProtectedRoute>
-                <MainDashboard />
-              </ProtectedRoute>
+              <ProtectedLayout
+                isAuthenticated={isAuthenticated}
+                onSignOut={handleSignOut}
+                isDarkMode={isDarkMode}
+                toggleTheme={toggleTheme}
+              />
             }
-          />
-          <Route
-            path="/rewards"
-            element={
-              <ProtectedRoute>
-                <RewardPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/attendaceReport"
-            element={
-              <ProtectedRoute>
-                <AttendanceReport />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/newbies"
-            element={
-              <ProtectedRoute>
-                <NewMembersHub />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/me"
-            element={
-              <ProtectedRoute>
-                <Profilepage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/verifyAttendace"
-            element={
-              <ProtectedRoute>
-                <VerificationPanel />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/sessionManagent"
-            element={
-              <ProtectedRoute>
-                <SessionManagementPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/PasskeyManager"
-            element={
-              <ProtectedRoute>
-                <PasskeyManager />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/AbsentPeople"
-            element={
-              <ProtectedRoute>
-                <AbsentPeople />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/attandanceScanner"
-            element={
-              <ProtectedRoute>
-                <AttendanceQrGenerator />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/database"
-            element={
-              <ProtectedRoute>
-                <DatabasePage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/MarkAttendance"
-            element={
-              <ProtectedRoute>
-                <MarkAttendance />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/StayedReport"
-            element={
-              <ProtectedRoute>
-                <StayedReport />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/AttendanceComparer"
-            element={
-              <ProtectedRoute>
-                <AttendanceComparer />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/Analysis"
-            element={
-              <ProtectedRoute>
-                <AnalysisPage />
-              </ProtectedRoute>
-            }
-          />
+          >
+            <Route path="/Admin_dashboard" element={<MainDashboard />} />
+            <Route path="/rewards" element={<RewardPage />} />
+            <Route path="/attendaceReport" element={<AttendanceReport />} />
+            <Route path="/newbies" element={<NewMembersHub />} />
+            <Route path="/me" element={<Profilepage />} />
+            <Route path="/verifyAttendace" element={<VerificationPanel />} />
+            <Route
+              path="/sessionManagent"
+              element={<SessionManagementPage />}
+            />
+            <Route path="/PasskeyManager" element={<PasskeyManager />} />
+            <Route path="/AbsentPeople" element={<AbsentPeople />} />
+            <Route
+              path="/attandanceScanner"
+              element={<AttendanceQrGenerator />}
+            />
+            <Route path="/database" element={<DatabasePage />} />
+            <Route path="/MarkAttendance" element={<MarkAttendance />} />
+            <Route path="/StayedReport" element={<StayedReport />} />
+            <Route
+              path="/AttendanceComparer"
+              element={<AttendanceComparer />}
+            />
+            <Route path="/Analysis" element={<AnalysisPage />} />
+          </Route>
 
-          {/* Catch-all */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>

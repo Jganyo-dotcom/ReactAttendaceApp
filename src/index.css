@@ -23,6 +23,13 @@ html.dark-theme {
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
 
+  /* Header & Avatar Tokens */
+  --header-bg: rgba(9, 13, 22, 0.7);
+  --header-border: rgba(255, 255, 255, 0.04);
+  --avatar-bg: rgba(255, 255, 255, 0.03);
+  --avatar-border: rgba(255, 255, 255, 0.08);
+  --hamburger-hover: rgba(255, 255, 255, 0.04);
+
   /* Brand Gradients */
   --brand-gradient: linear-gradient(135deg, #6366f1, #a5b4fc, #22d3ee);
 
@@ -43,6 +50,13 @@ html.light-theme {
   --text-primary: #0f172a; /* Solid slate charcoal primary text */
   --text-secondary: #475569; /* Readable gray for secondary details */
   --text-muted: #64748b; /* Clear slate description accents */
+
+  /* Header & Avatar Tokens */
+  --header-bg: rgba(255, 255, 255, 0.8);
+  --header-border: rgba(15, 23, 42, 0.08);
+  --avatar-bg: rgba(15, 23, 42, 0.03);
+  --avatar-border: rgba(15, 23, 42, 0.08);
+  --hamburger-hover: rgba(15, 23, 42, 0.05);
 
   /* Tailored Light Brand Gradient */
   --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1, #06b6d4);
@@ -145,23 +159,19 @@ button {
   border: 0;
 }
 
-/* Append inside your :root, html.dark-theme block */
-:root,
-html.dark-theme {
-  /* ... existing dark tokens ... */
-  --header-bg: rgba(9, 13, 22, 0.7);
-  --header-border: rgba(255, 255, 255, 0.04);
-  --avatar-bg: rgba(255, 255, 255, 0.03);
-  --avatar-border: rgba(255, 255, 255, 0.08);
-  --hamburger-hover: rgba(255, 255, 255, 0.04);
-}
-
-/* Append inside your html.light-theme block */
-html.light-theme {
-  /* ... existing light tokens ... */
-  --header-bg: rgba(255, 255, 255, 0.8);
-  --header-border: rgba(15, 23, 42, 0.08);
-  --avatar-bg: rgba(15, 23, 42, 0.03);
-  --avatar-border: rgba(15, 23, 42, 0.08);
-  --hamburger-hover: rgba(15, 23, 42, 0.05);
+.dark-theme input[type="text"],
+.dark-theme input[type="email"],
+.dark-theme input[type="date"],
+.dark-theme input[type="password"],
+.dark-theme select,
+.dark-theme textarea,
+html.dark-theme input[type="text"],
+html.dark-theme input[type="email"],
+html.dark-theme input[type="date"],
+html.dark-theme input[type="password"],
+html.dark-theme select,
+html.dark-theme textarea {
+  background-color: var(--bg-input, #0f172a);
+  color: var(--text-primary, #f8fafc);
+  -webkit-text-fill-color: var(--text-primary, #f8fafc);
 }

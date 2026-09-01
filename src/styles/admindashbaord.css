@@ -1,5 +1,5 @@
 /* ==========================================================================
-   0. INTEGRATED SYSTEM DESIGN TOKENS (Tied to your useEffect)
+   0. INTEGRATED SYSTEM DESIGN TOKENS
    ========================================================================== */
 :root {
   --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
@@ -7,21 +7,23 @@
 
 /* ☀️ Light Mode Theme Layer */
 .light-theme {
-  --bg-color: #f1f5f9;
-  --panel-color: rgba(255, 255, 255, 0.8);
-  --border-color: rgba(15, 23, 42, 0.08);
+  --bg-color: #f8fafc;
+  --panel-color: #ffffff;
+  --input-bg-color: #f1f5f9;
+  --border-color: rgba(15, 23, 42, 0.1);
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #94a3b8;
   --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
-  --card-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+  --card-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.08);
 }
 
 /* 🌙 Dark Mode Theme Layer */
 .dark-theme {
   --bg-color: #05070f;
-  --panel-color: rgba(30, 41, 59, 0.4);
-  --border-color: rgba(255, 255, 255, 0.05);
+  --panel-color: rgba(30, 41, 59, 0.7);
+  --input-bg-color: #0f172a;
+  --border-color: rgba(255, 255, 255, 0.08);
   --text-primary: #ffffff;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
@@ -32,18 +34,32 @@
 /* ==========================================================================
    1. MASTER STRUCTURE & CONTENT SCAFFOLDS (Theme-Aware & Responsive)
    ========================================================================== */
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
+}
+
 .dashboard-view-wrapper {
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 64px);
-  background-color: var(--bg-color); /* 🔄 Theme Adaptive */
-  transition: background-color 0.3s var(--transition-smooth);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s var(--transition-smooth),
+    color 0.3s var(--transition-smooth);
 }
 
 .dashboard-inner-scaffold {
   display: flex;
   flex-direction: column;
-  flex: 1; /* Instructs the inner canvas to grow and occupy all vertical space */
+  flex: 1;
   width: 100%;
 }
 
@@ -51,12 +67,12 @@
    2. DASHBOARD RESPONSIVE CONTENT MESH (Fixed & Centered for Big Screens)
    ========================================================================== */
 main.dashboard-grid-container {
-  display: flex !important; /* Force flex behavior over global styling setups */
-  justify-content: center !important; /* Centers form horizontally on mobile */
-  align-items: center !important; /* Centers form vertically on mobile */
-  padding: 32px 20px; /* Snug vertical breathing room for phone glass screens */
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 32px 20px;
   box-sizing: border-box;
-  flex: 1; /* Claims all active middle space */
+  flex: 1;
   width: 100%;
 }
 
@@ -64,26 +80,24 @@ main.dashboard-grid-container {
   main.dashboard-grid-container {
     padding: 40px 24px;
     display: flex !important;
-    justify-content: center !important; /* 🟢 DEAD-CENTER HORIZONTAL */
-    align-items: center !important; /* 🟢 DEAD-CENTER VERTICAL */
-    min-height: calc(
-      100vh - 84px
-    ); /* Stretches container frame down to footer boundaries */
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: calc(100vh - 84px);
     flex: 1 0 auto;
   }
 }
 
 main.dashboard-grid-container section {
   width: 100%;
-  max-width: 480px; /* Optimal reading and scanning constraint */
-  margin: 0 auto; /* 🟢 Forces balanced, equal margins on both left and right sides */
+  max-width: 480px;
+  margin: 0 auto;
   animation: dashboardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 main.dashboard-grid-container h2 {
-  font-size: 1.35rem; /* Slightly normalized for phone boundaries */
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  color: var(--text-primary);
   margin-bottom: 20px;
   letter-spacing: -0.02em;
   display: flex;
@@ -103,13 +117,13 @@ main.dashboard-grid-container h2 {
    3. FORM CORE & CONTEXTUAL SMART BANNERS
    ========================================================================== */
 .form-card {
-  background: var(--panel-color); /* 🔄 Theme Adaptive */
-  border: 1px solid var(--border-color); /* 🔄 Theme Adaptive */
+  background: var(--panel-color);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 32px;
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: var(--card-shadow); /* 🔄 Theme Adaptive */
+  box-shadow: var(--card-shadow);
   transition:
     background-color 0.3s var(--transition-smooth),
     border-color 0.3s var(--transition-smooth),
@@ -117,20 +131,19 @@ main.dashboard-grid-container h2 {
 }
 
 .new-member-banner {
-  background: var(--brand-gradient); /* 🔄 Theme Adaptive */
+  background: var(--brand-gradient);
   opacity: 0.9;
   border-radius: 10px;
   padding: 12px 16px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #ffffff; /* Locked white contrast for gradient background visibility */
+  color: #ffffff;
   margin-bottom: 24px;
   line-height: 1.4;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
   animation: bannerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ☀️ In light mode, swap text contrast inside banner to balance brand weight profile */
 .light-theme .new-member-banner {
   color: #ffffff;
 }
@@ -143,26 +156,22 @@ main.dashboard-grid-container h2 {
   position: relative;
 }
 
-/* Base styles for standard inputs and multi-option selectors */
 .form-card input[type="text"],
 .form-card select {
   width: 100%;
   padding: 14px 16px;
-  background: var(
-    --bg-color
-  ); /* 🔄 Inputs act as wells carved into panel color */
+  background: var(--input-bg-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  color: var(--text-primary);
   font-size: 0.95rem;
   font-weight: 400;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-sizing: border-box;
-  appearance: none; /* Strips browser default select dropdown arrow styles */
+  appearance: none;
   -webkit-appearance: none;
 }
 
-/* Injects custom chevron indicator specifically into choice menus */
 .form-card select {
   padding-right: 40px;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -172,7 +181,6 @@ main.dashboard-grid-container h2 {
   cursor: pointer;
 }
 
-/* Interactive focus handling states */
 .form-card input[type="text"]:focus,
 .form-card select:focus {
   outline: none;
@@ -180,18 +188,15 @@ main.dashboard-grid-container h2 {
   box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
 }
 
-/* Text placeholder visibility adjustments */
 .form-card input::placeholder {
-  color: var(--text-muted); /* 🔄 Theme Adaptive */
+  color: var(--text-muted);
 }
 
-/* Options dropdown platform-level container overrides */
 .form-card select option {
-  background-color: var(--bg-color);
+  background-color: var(--input-bg-color);
   color: var(--text-primary);
 }
 
-/* Block access state styling */
 .form-card input:disabled,
 .form-card select:disabled {
   opacity: 0.4;
@@ -227,7 +232,7 @@ main.dashboard-grid-container h2 {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background-color: var(--border-color); /* 🔄 Theme Adaptive border base */
+  background-color: var(--border-color);
   border: 1px solid var(--border-color);
   transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -239,18 +244,18 @@ main.dashboard-grid-container h2 {
   width: 16px;
   left: 3px;
   bottom: 3px;
-  background-color: var(--text-muted); /* 🔄 Theme Adaptive knob */
+  background-color: var(--text-muted);
   transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .switch input:checked + .slider {
-  background: var(--brand-gradient); /* 🔄 Theme Adaptive tracking track */
+  background: var(--brand-gradient);
   border-color: transparent;
 }
 
 .switch input:checked + .slider::before {
   transform: translateX(20px);
-  background-color: #ffffff; /* Pristine bright switch overlay tracking active paths */
+  background-color: #ffffff;
 }
 
 .slider.round {
@@ -264,7 +269,7 @@ main.dashboard-grid-container h2 {
 .toggle-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-secondary); /* 🔄 Theme Adaptive label */
+  color: var(--text-secondary);
   user-select: none;
   transition: color 0.3s var(--transition-smooth);
 }
@@ -275,10 +280,10 @@ main.dashboard-grid-container h2 {
 .btn-primary {
   width: 100%;
   padding: 14px;
-  background: var(--brand-gradient); /* 🔄 Theme Adaptive Action Bar */
+  background: var(--brand-gradient);
   border: none;
   border-radius: 8px;
-  color: #ffffff; /* Clean high-contrast typography matrix visibility */
+  color: #ffffff;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -310,7 +315,7 @@ main.dashboard-grid-container h2 {
 .loader-overlay {
   position: absolute;
   inset: 0;
-  background: var(--panel-color); /* 🔄 Match card panels seamlessly */
+  background: var(--panel-color);
   opacity: 0.95;
   border-radius: 16px;
   backdrop-filter: blur(4px);
@@ -324,7 +329,7 @@ main.dashboard-grid-container h2 {
 
 .loader-overlay.global-fullscreen {
   position: fixed;
-  background: var(--bg-color); /* 🔄 Global backgrounds match site floors */
+  background: var(--bg-color);
   z-index: 9999;
 }
 
@@ -348,7 +353,7 @@ main.dashboard-grid-container h2 {
 .loading-text {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-primary); /* 🔄 Theme Adaptive */
+  color: var(--text-primary);
   letter-spacing: 0.01em;
 }
 
@@ -403,7 +408,7 @@ main.dashboard-grid-container h2 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px; /* Slightly taller for comfortable touch targets */
+  min-height: 48px;
 }
 
 .btn-loader-content {
@@ -413,7 +418,6 @@ main.dashboard-grid-container h2 {
   gap: 10px;
 }
 
-/* Spinner element inside button */
 .btn-spinner {
   display: inline-block;
   width: 18px;
@@ -422,7 +426,7 @@ main.dashboard-grid-container h2 {
   border: 2px solid rgba(255, 255, 255, 0.35);
   border-top-color: #ffffff;
   border-radius: 50%;
-  flex-shrink: 0; /* Prevents flex items from squishing the circle */
+  flex-shrink: 0;
   animation: btnSpin 0.7s linear infinite;
 }
 
@@ -433,4 +437,15 @@ main.dashboard-grid-container h2 {
   100% {
     transform: rotate(360deg);
   }
+}
+
+.toggles-group {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.toggle-item {
+  margin: 0;
 }

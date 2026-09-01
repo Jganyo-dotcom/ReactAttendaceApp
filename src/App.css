@@ -1,7 +1,35 @@
 /* ==========================================================================
-   Theme Variables
+   0. INTEGRATED SYSTEM DESIGN TOKENS
    ========================================================================== */
-html.dark-theme {
+:root {
+  --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ☀️ Light Mode Theme Layer */
+html.light-theme,
+.light-theme {
+  --bg-root: #f8fafc;
+  --bg-header: rgba(255, 255, 255, 0.85);
+  --border-header: rgba(226, 232, 240, 0.8);
+  --text-welcome: #0f172a;
+  --icon-color: #64748b;
+  --icon-hover-color: #0f172a;
+  --icon-hover-bg: rgba(0, 0, 0, 0.05);
+
+  --bg-page: #f1f5f9;
+  --bg-panel: #ffffff;
+  --bg-input: #f1f5f9; /* 🟢 Clean, visible input background for light mode */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: rgba(15, 23, 42, 0.08);
+  --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
+  --btn-text: #ffffff;
+}
+
+/* 🌙 Dark Mode Theme Layer */
+html.dark-theme,
+.dark-theme {
   --bg-root: #05070f;
   --bg-header: rgba(9, 13, 22, 0.75);
   --border-header: rgba(255, 255, 255, 0.08);
@@ -9,21 +37,29 @@ html.dark-theme {
   --icon-color: #94a3b8;
   --icon-hover-color: #ffffff;
   --icon-hover-bg: rgba(255, 255, 255, 0.06);
-}
 
-html.light-theme {
-  --bg-root: #f8fafc;
-  --bg-header: rgba(255, 255, 255, 0.85);
-  --border-header: rgba(226, 232, 240, 0.8);
-  --text-welcome: #0f172a; /* Slate 900 - High contrast dark color */
-  --icon-color: #64748b;
-  --icon-hover-color: #0f172a;
-  --icon-hover-bg: rgba(0, 0, 0, 0.05);
+  --bg-page: #05070f;
+  --bg-panel: #090d16;
+  --bg-input: #0f172a;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --brand-gradient: linear-gradient(135deg, #6366f1, #22d3ee);
+  --btn-text: #030712;
 }
 
 /* ==========================================================================
-   Core Page Layout Scaffolds
+   1. CORE PAGE LAYOUT FRAMEWORKS & DASHBOARD HEADER
    ========================================================================== */
+html, body {
+  background-color: var(--bg-root);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.25s ease;
+}
+
 .dashboard-layout-root {
   display: flex;
   flex-direction: column;
@@ -32,7 +68,6 @@ html.light-theme {
   transition: background-color 0.25s ease;
 }
 
-/* 1. FLEX DISPERSION HEADER ENGINE */
 .dashboard-global-header {
   display: flex;
   align-items: center;
@@ -50,14 +85,12 @@ html.light-theme {
     border-color 0.25s ease;
 }
 
-/* 2. LEFT SIDE PROFILE CONTEXT BRACKETS */
 .header-left {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Optimized avatar circle */
 .header-left .logo.profile-avatar-clean {
   width: 34px;
   height: 34px;
@@ -69,7 +102,6 @@ html.light-theme {
   display: block;
 }
 
-/* Welcome Text - Theme Adaptive */
 .header-left h1#welcome {
   font-size: 0.9rem;
   font-weight: 600;
@@ -79,14 +111,12 @@ html.light-theme {
   transition: color 0.2s ease;
 }
 
-/* 3. RIGHT SIDE CONTROLS SHIFT */
 .header-right {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* Header Action Buttons */
 .theme-toggle-header-btn,
 .menu-trigger-hamburger {
   background: transparent;
@@ -121,14 +151,3 @@ html.light-theme {
   width: 100%;
 }
 
-/* Lightbox Pop Animation */
-@keyframes whatsappPop {
-  from {
-    transform: scale(0.65);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
