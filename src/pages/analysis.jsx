@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../components/footer";
 import { baseApi } from "../utils/shared";
@@ -29,24 +29,73 @@ ChartJS.register(
 export default function AnalysisPage() {
   const navigate = useNavigate();
   const [token] = useState(() => localStorage.getItem("token"));
-  const [selectedDate, setSelectedDate] = useState("");
+
+  // Session states
+  const [sessions, setSessions] = useState([]);
+  const [selectedSessionId, setSelectedSessionId] = useState("");
+  const [sessionSearchQuery, setSessionSearchQuery] = useState("");
+  const [isFetchingSessions, setIsFetchingSessions] = useState(false);
+
+  // Analytics states
   const [isLoading, setIsLoading] = useState(false);
   const [attendanceData, setAttendanceData] = useState(null);
   const [genderData, setGenderData] = useState(null);
 
+  // Fetch all available sessions on mount
+  useEffect(() => {
+    const fetchSessions = async () => {
+      setIsFetchingSessions(true);
+      try {
+        const res = await fetch(`${baseApi}api/admin/get-all-session`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const data = await res.json();
+
+        if (res.ok && Array.isArray(data)) {
+          setSessions(data);
+        } else {
+          console.error("Failed to load sessions:", data);
+        }
+      } catch (err) {
+        console.error("Error fetching sessions:", err);
+      } finally {
+        setIsFetchingSessions(false);
+      }
+    };
+
+    if (token) {
+      fetchSessions();
+    }
+  }, [token]);
+
+  // Filter sessions dynamically based on search input
+  const filteredSessions = useMemo(() => {
+    return sessions.filter((session) => {
+      const title = session.title || "NAMELESS";
+      const dateStr = session.date
+        ? new Date(session.date).toISOString().split("T")[0]
+        : "";
+      const searchKey = `${title} ${dateStr}`.toLowerCase();
+      return searchKey.includes(sessionSearchQuery.toLowerCase().trim());
+    });
+  }, [sessions, sessionSearchQuery]);
+
   const handleLoadReports = async () => {
-    if (!selectedDate) {
-      alert("Please select a date");
+    if (!selectedSessionId) {
+      alert("Please select a session");
       return;
     }
 
     setIsLoading(true);
     try {
       const [resGeneral, resGender] = await Promise.all([
-        fetch(`${baseApi}api/end-of-day-report?date=${selectedDate}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }),
-        fetch(`${baseApi}api/gender-report?date=${selectedDate}`, {
+        fetch(
+          `${baseApi}api/end-of-day-report?sessionId=${selectedSessionId}`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        ),
+        fetch(`${baseApi}api/gender-report?sessionId=${selectedSessionId}`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ]);
@@ -70,7 +119,7 @@ export default function AnalysisPage() {
     }
   };
 
-  // Base Chart Options with Animation Configs
+  // Base Chart Options
   const baseChartOptions = {
     animation: {
       duration: 1000,
@@ -108,7 +157,6 @@ export default function AnalysisPage() {
   const totalAbsent = attendanceData?.absent || 0;
   const totalLogs = totalPresent + totalAbsent;
 
-  // New Members totals
   const newMembersPresent = genderData
     ? genderData.newMembers.females.present +
       genderData.newMembers.males.present
@@ -117,7 +165,6 @@ export default function AnalysisPage() {
     ? genderData.newMembers.females.absent + genderData.newMembers.males.absent
     : 0;
 
-  // Parents in Church totals
   const parentsPresent = genderData
     ? genderData.withParentsInChurch.females.present +
       genderData.withParentsInChurch.males.present
@@ -127,7 +174,7 @@ export default function AnalysisPage() {
       genderData.withParentsInChurch.males.absent
     : 0;
 
-  // 1. Overall Attendance Data
+  // Visual Datasets
   const generalChartData = attendanceData
     ? {
         labels: ["Present", "Absent"],
@@ -142,7 +189,6 @@ export default function AnalysisPage() {
       }
     : null;
 
-  // 2. Female Segment Data
   const femaleChartData = genderData
     ? {
         labels: ["Present", "Absent"],
@@ -156,7 +202,6 @@ export default function AnalysisPage() {
       }
     : null;
 
-  // 3. Male Segment Data
   const maleChartData = genderData
     ? {
         labels: ["Present", "Absent"],
@@ -170,7 +215,6 @@ export default function AnalysisPage() {
       }
     : null;
 
-  // 4. New Members Pie Data (Present vs Absent)
   const newMembersPieData = genderData
     ? {
         labels: ["Present", "Absent"],
@@ -184,7 +228,6 @@ export default function AnalysisPage() {
       }
     : null;
 
-  // 5. Parents in Church Pie Data (Present vs Absent)
   const parentsPieData = genderData
     ? {
         labels: ["Present", "Absent"],
@@ -198,7 +241,6 @@ export default function AnalysisPage() {
       }
     : null;
 
-  // 6. Demographics Grouped Bar Chart Data (Including Female/Male Present & Absent)
   const demographicsBarData = genderData
     ? {
         labels: ["New Members", "Parents in Church"],
@@ -247,20 +289,51 @@ export default function AnalysisPage() {
           <section className="analysis-controls-card animate-fade-in">
             <h2>🗄️📊 Telemetry & Analytics Overview</h2>
             <div className="analysis-action-bar">
-              <div className="date-input-group">
-                <label htmlFor="reportDate">Select Telemetry Date</label>
+              <div className="session-picker-wrapper">
+                <label htmlFor="sessionSearch">Search & Select Session</label>
+
+                {/* Search Field */}
                 <input
-                  type="date"
-                  id="reportDate"
-                  value={selectedDate}
-                  onChange={(e) => setSelectedDate(e.target.value)}
-                  disabled={isLoading}
+                  type="text"
+                  id="sessionSearch"
+                  className="session-search-input"
+                  placeholder="🔍 Type to filter session title or date..."
+                  value={sessionSearchQuery}
+                  onChange={(e) => setSessionSearchQuery(e.target.value)}
+                  disabled={isLoading || isFetchingSessions}
                 />
+
+                {/* Session Select Dropdown */}
+                <select
+                  id="sessionSelect"
+                  className="session-dropdown"
+                  value={selectedSessionId}
+                  onChange={(e) => setSelectedSessionId(e.target.value)}
+                  disabled={isLoading || isFetchingSessions}
+                >
+                  <option value="">
+                    {isFetchingSessions
+                      ? "Loading sessions..."
+                      : `-- Choose Session (${filteredSessions.length} available) --`}
+                  </option>
+                  {filteredSessions.map((session) => {
+                    const formattedDate = session.date
+                      ? new Date(session.date).toLocaleDateString()
+                      : "No Date";
+                    const titleName = session.title || "NAMELESS";
+                    return (
+                      <option key={session._id} value={session._id}>
+                        {titleName} | Date: {formattedDate} [{session.status}]
+                      </option>
+                    );
+                  })}
+                </select>
               </div>
+
               <button
                 onClick={handleLoadReports}
                 className="btn-primary-analysis"
-                disabled={isLoading}
+                disabled={isLoading || !selectedSessionId}
               >
                 {isLoading ? "Querying Data..." : "Load Systems Report"}
               </button>
@@ -360,7 +433,6 @@ export default function AnalysisPage() {
                   </div>
                 </div>
 
-                {/* Pie Charts for New Members & Parents in Church */}
                 <div
                   className="charts-display-grid"
                   style={{ marginBottom: "24px" }}
@@ -382,13 +454,12 @@ export default function AnalysisPage() {
                   </div>
                 </div>
 
-                {/* Full Breakdown Bar Chart */}
                 <div className="charts-display-grid">
                   <div className="chart-card-wrapper full-width">
                     <h3>Demographics Detailed Gender & Attendance Matrix</h3>
                     <div
                       className="chart-canvas-box"
-                      style={{ maxWith: "100%", height: "340px" }}
+                      style={{ maxWidth: "100%", height: "340px" }}
                     >
                       <Bar
                         data={demographicsBarData}
@@ -402,8 +473,8 @@ export default function AnalysisPage() {
           ) : (
             <div className="analysis-empty-state animate-fade-in">
               <p>
-                Please select a database log timestamp coordinate to compute
-                charts metrics telemetry data.
+                Select a session above to load and calculate analytics telemetry
+                data.
               </p>
             </div>
           )}
