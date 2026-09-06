@@ -229,7 +229,6 @@ export default function AuthPage() {
                     </svg>
                     <input
                       id="email"
-                      type="email"
                       value={loginData.email}
                       onChange={handleLoginChange}
                       placeholder="name@company.com"
