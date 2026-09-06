@@ -13,6 +13,7 @@
     "chart.js": "^4.5.1",
     "html5-qrcode": "^2.3.8",
     "lucide-react": "^1.38.0",
+    "node-anviz": "^1.1.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.7",
     "react-chartjs-2": "^5.3.1",

@@ -184,6 +184,48 @@ export default function MarkAttendance() {
     }
   };
 
+  const reverseexecuteMarkStayed = async (
+    personId,
+    personName,
+    currentStatus,
+    isStaying,
+  ) => {
+    if (currentStatus !== "P" || !isStaying) {
+      alert(
+        `Cannot mark ${personName} as not staying because they are not currently registered as staying.`,
+      );
+      return;
+    }
+
+    if (
+      !window.confirm(
+        `Are you sure you want to mark ${personName} as not staying?`,
+      )
+    ) {
+      return;
+    }
+
+    try {
+      const res = await fetch(`${baseApi}api/mark-stayed/${personId}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        triggerStatusFeedback(true, "Removed staying status successfully!");
+        loadAttendance(currentPage, searchQuery);
+      } else {
+        alert(data.message || "Server rejected staying update.");
+      }
+    } catch (e) {
+      alert("Network error updating staying status.");
+    }
+  };
+
   // ACTION 3: Triple Click -> Mark Absent
   const executeMarkAbsent = async (personId, personName) => {
     if (
@@ -262,6 +304,13 @@ export default function MarkAttendance() {
         executeMarkStayed(id, person.name, person.status);
       } else if (totalClicks === 3) {
         executeMarkAbsent(id, person.name);
+      } else if (totalClicks === 4) {
+        reverseexecuteMarkStayed(
+          id,
+          person.name,
+          person.status,
+          person.staying,
+        );
       }
     }, 350);
   };
