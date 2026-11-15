@@ -38,6 +38,8 @@ export default function MainDashboard() {
 
   const [formData, setFormData] = useState({
     name: "",
+    email: "",
+    dob: "",
     department: "",
     gender: "",
     visaLevel: "",
@@ -72,6 +74,15 @@ export default function MainDashboard() {
       hasParentInChurch: formData.hasParentInChurch,
     };
 
+    const email = formData.email.trim();
+    if (email.length > 0) {
+      person.email = email.toLowerCase();
+    }
+
+    if (formData.dob) {
+      person.dob = formData.dob;
+    }
+
     const contact = formData.contact.trim();
     if (contact.length > 0) {
       person.contact = contact;
@@ -102,6 +113,8 @@ export default function MainDashboard() {
 
       setFormData({
         name: "",
+        email: "",
+        dob: "",
         department: "",
         gender: "",
         visaLevel: "",
@@ -147,77 +160,133 @@ export default function MainDashboard() {
                 </div>
               )}
 
-              <div className="form-group">
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  placeholder="Full Name"
-                  required
-                  disabled={isProcessing}
-                />
-              </div>
+              {/* Compact 2-Column Grid */}
+              <div className="form-fields-grid">
+                {/* Full Width: Full Name */}
+                <div className="form-group form-group-full">
+                  <label htmlFor="name" className="field-label">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    placeholder="Enter full name"
+                    required
+                    disabled={isProcessing}
+                  />
+                </div>
 
-              <div className="form-group">
-                <select
-                  id="department"
-                  value={formData.department}
-                  onChange={handleInputChange}
-                  required
-                  disabled={isProcessing}
-                >
-                  <option value="">-- Department --</option>
-                  {DEPARTMENTS.map((dept) => (
-                    <option key={dept.value} value={dept.value}>
-                      {dept.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="form-group">
-                <select
-                  id="gender"
-                  value={formData.gender}
-                  onChange={handleInputChange}
-                  required
-                  disabled={isProcessing}
-                >
-                  <option value="">-- Gender --</option>
-                  <option value="F">Female</option>
-                  <option value="M">Male</option>
-                </select>
-              </div>
-
-              {user?.org !== "Teens" && (
+                {/* Left: Email */}
                 <div className="form-group">
+                  <label htmlFor="email" className="field-label">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    placeholder="Optional (for birthdays)"
+                    disabled={isProcessing}
+                  />
+                </div>
+
+                {/* Right: Date of Birth */}
+                <div className="form-group">
+                  <label htmlFor="dob" className="field-label">
+                    Date of Birth
+                  </label>
+                  <input
+                    type="date"
+                    id="dob"
+                    value={formData.dob}
+                    onChange={handleInputChange}
+                    disabled={isProcessing}
+                  />
+                </div>
+
+                {/* Left: Department */}
+                <div className="form-group">
+                  <label htmlFor="department" className="field-label">
+                    Department
+                  </label>
                   <select
-                    id="visaLevel"
-                    value={formData.visaLevel}
+                    id="department"
+                    value={formData.department}
                     onChange={handleInputChange}
                     required
                     disabled={isProcessing}
                   >
-                    <option value="">-- Level --</option>
-                    {LEVELS.map((lvl) => (
-                      <option key={lvl.value} value={lvl.value}>
-                        {lvl.label}
+                    <option value="">-- Select Department --</option>
+                    {DEPARTMENTS.map((dept) => (
+                      <option key={dept.value} value={dept.value}>
+                        {dept.label}
                       </option>
                     ))}
                   </select>
                 </div>
-              )}
 
-              <div className="form-group">
-                <input
-                  type="text"
-                  id="contact"
-                  value={formData.contact}
-                  onChange={handleInputChange}
-                  placeholder="Contact"
-                  disabled={isProcessing}
-                />
+                {/* Right: Gender */}
+                <div className="form-group">
+                  <label htmlFor="gender" className="field-label">
+                    Gender
+                  </label>
+                  <select
+                    id="gender"
+                    value={formData.gender}
+                    onChange={handleInputChange}
+                    required
+                    disabled={isProcessing}
+                  >
+                    <option value="">-- Select Gender --</option>
+                    <option value="F">Female</option>
+                    <option value="M">Male</option>
+                  </select>
+                </div>
+
+                {/* Left (if not Teens): Level */}
+                {user?.org !== "Teens" && (
+                  <div className="form-group">
+                    <label htmlFor="visaLevel" className="field-label">
+                      Academic Level
+                    </label>
+                    <select
+                      id="visaLevel"
+                      value={formData.visaLevel}
+                      onChange={handleInputChange}
+                      required
+                      disabled={isProcessing}
+                    >
+                      <option value="">-- Select Level --</option>
+                      {LEVELS.map((lvl) => (
+                        <option key={lvl.value} value={lvl.value}>
+                          {lvl.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {/* Right (or full width if Teens): Contact */}
+                <div
+                  className={`form-group ${
+                    user?.org === "Teens" ? "form-group-full" : ""
+                  }`}
+                >
+                  <label htmlFor="contact" className="field-label">
+                    Phone Contact
+                  </label>
+                  <input
+                    type="text"
+                    id="contact"
+                    value={formData.contact}
+                    onChange={handleInputChange}
+                    placeholder="e.g. 050 123 4567"
+                    disabled={isProcessing}
+                  />
+                </div>
               </div>
 
               <div className="toggles-group">

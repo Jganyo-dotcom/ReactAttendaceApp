@@ -16,6 +16,7 @@
   --text-muted: #94a3b8;
   --brand-gradient: linear-gradient(135deg, #4f46e5, #6366f1);
   --card-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
 }
 
 /* 🌙 Dark Mode Theme Layer */
@@ -29,6 +30,7 @@
   --text-muted: #64748b;
   --brand-gradient: linear-gradient(90deg, #6366f1, #22d3ee);
   --card-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
 }
 
 /* ==========================================================================
@@ -64,13 +66,13 @@ body {
 }
 
 /* ==========================================================================
-   2. DASHBOARD RESPONSIVE CONTENT MESH (Fixed & Centered for Big Screens)
+   2. DASHBOARD RESPONSIVE CONTENT MESH (Compact & Wide-Ready)
    ========================================================================== */
 main.dashboard-grid-container {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 32px 20px;
+  padding: 24px 20px;
   box-sizing: border-box;
   flex: 1;
   width: 100%;
@@ -78,10 +80,7 @@ main.dashboard-grid-container {
 
 @media (min-width: 1024px) {
   main.dashboard-grid-container {
-    padding: 40px 24px;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
+    padding: 28px 24px;
     min-height: calc(100vh - 84px);
     flex: 1 0 auto;
   }
@@ -89,7 +88,7 @@ main.dashboard-grid-container {
 
 main.dashboard-grid-container section {
   width: 100%;
-  max-width: 480px;
+  max-width: 680px;
   margin: 0 auto;
   animation: dashboardFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -98,7 +97,7 @@ main.dashboard-grid-container h2 {
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   letter-spacing: -0.02em;
   display: flex;
   align-items: center;
@@ -108,8 +107,8 @@ main.dashboard-grid-container h2 {
 
 @media (min-width: 640px) {
   main.dashboard-grid-container h2 {
-    font-size: 1.5rem;
-    margin-bottom: 24px;
+    font-size: 1.45rem;
+    margin-bottom: 18px;
   }
 }
 
@@ -120,7 +119,7 @@ main.dashboard-grid-container h2 {
   background: var(--panel-color);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 32px;
+  padding: 24px 28px;
   backdrop-filter: blur(24px) saturate(170%);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   box-shadow: var(--card-shadow);
@@ -130,15 +129,21 @@ main.dashboard-grid-container h2 {
     box-shadow 0.3s var(--transition-smooth);
 }
 
+@media (max-width: 600px) {
+  .form-card {
+    padding: 20px;
+  }
+}
+
 .new-member-banner {
   background: var(--brand-gradient);
-  opacity: 0.9;
+  opacity: 0.92;
   border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 0.85rem;
+  padding: 10px 14px;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   line-height: 1.4;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
   animation: bannerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -149,43 +154,74 @@ main.dashboard-grid-container h2 {
 }
 
 /* ==========================================================================
-   4. MODERN INPUT WELLS & CUSTOM DROPDOWNS
+   4. COMPACT 2-COLUMN GRID & MODERN INPUT WELLS
    ========================================================================== */
+.form-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px 16px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 600px) {
+  .form-fields-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-group-full {
+    grid-column: 1 / -1;
+  }
+}
+
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 0;
   position: relative;
 }
 
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  letter-spacing: 0.01em;
+}
+
 .form-card input[type="text"],
+.form-card input[type="email"],
+.form-card input[type="date"],
 .form-card select {
   width: 100%;
-  padding: 14px 16px;
+  padding: 11px 14px;
   background: var(--input-bg-color);
   border: 1px solid var(--border-color);
   border-radius: 8px;
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 400;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
+  min-height: 43px;
 }
 
 .form-card select {
-  padding-right: 40px;
+  padding-right: 38px;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
-  background-position: right 14px center;
+  background-position: right 12px center;
   background-size: 16px;
   cursor: pointer;
 }
 
 .form-card input[type="text"]:focus,
+.form-card input[type="email"]:focus,
+.form-card input[type="date"]:focus,
 .form-card select:focus {
   outline: none;
   border-color: #6366f1;
-  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
 .form-card input::placeholder {
@@ -206,19 +242,35 @@ main.dashboard-grid-container h2 {
 /* ==========================================================================
    5. HARDWARE ACCELERATED TOGGLES & SWITCH PHYSICS
    ========================================================================== */
+.toggles-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: var(--input-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
 .toggle-container {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 24px;
-  margin-bottom: 28px;
+  gap: 10px;
+  margin: 0;
+}
+
+.toggle-item {
+  margin: 0;
 }
 
 .switch {
   position: relative;
   display: inline-block;
-  width: 44px;
-  height: 24px;
+  width: 42px;
+  height: 22px;
   flex-shrink: 0;
 }
 
@@ -240,8 +292,8 @@ main.dashboard-grid-container h2 {
 .slider::before {
   content: "";
   position: absolute;
-  height: 16px;
-  width: 16px;
+  height: 14px;
+  width: 14px;
   left: 3px;
   bottom: 3px;
   background-color: var(--text-muted);
@@ -259,7 +311,7 @@ main.dashboard-grid-container h2 {
 }
 
 .slider.round {
-  border-radius: 24px;
+  border-radius: 22px;
 }
 
 .slider.round::before {
@@ -267,7 +319,7 @@ main.dashboard-grid-container h2 {
 }
 
 .toggle-label {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-secondary);
   user-select: none;
@@ -279,7 +331,7 @@ main.dashboard-grid-container h2 {
    ========================================================================== */
 .btn-primary {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   background: var(--brand-gradient);
   border: none;
   border-radius: 8px;
@@ -408,7 +460,7 @@ main.dashboard-grid-container h2 {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: 46px;
 }
 
 .btn-loader-content {
@@ -418,16 +470,20 @@ main.dashboard-grid-container h2 {
   gap: 10px;
 }
 
-.btn-spinner {
+.btn-spinner,
+.btn-spinner-icon {
   display: inline-block;
   width: 18px;
   height: 18px;
   box-sizing: border-box;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
   border-radius: 50%;
   flex-shrink: 0;
   animation: btnSpin 0.7s linear infinite;
+}
+
+.btn-spinner {
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
 }
 
 @keyframes btnSpin {
@@ -437,15 +493,4 @@ main.dashboard-grid-container h2 {
   100% {
     transform: rotate(360deg);
   }
-}
-
-.toggles-group {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-}
-
-.toggle-item {
-  margin: 0;
 }
