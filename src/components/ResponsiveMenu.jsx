@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/ResponsiveMenu.css";
 
 export default function ResponsiveMenu({
@@ -99,6 +99,12 @@ export default function ResponsiveMenu({
                   className="btn-secondary"
                 >
                   ⏳ Manage Sessions
+                </button>
+                <button
+                  onClick={() => onNavigate("dataM")}
+                  className="btn-secondary"
+                >
+                  ⏳ Manage Data
                 </button>
                 <button
                   onClick={() => onNavigate("peoplePage")}

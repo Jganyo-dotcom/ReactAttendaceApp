@@ -29,6 +29,7 @@ import VerificationPanel from "./pages/VerificationPanel";
 import AttendanceQrGenerator from "./pages/AttendanceQrGenerator";
 import RewardPage from "./pages/reward";
 import PasskeyManager from "./pages/PasskeyManager";
+import AdminEmailReport from "./pages/AdminEmailReport";
 import "./App.css";
 import { baseApi } from "./utils/shared";
 
@@ -101,6 +102,7 @@ function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
             rewardPage: "/rewards",
             passkey: "/PasskeyManager",
             aboutPage: "/about",
+            dataM: "/EmailReport",
           };
 
           if (routeMap[targetPath]) {
@@ -390,6 +392,7 @@ export default function App() {
             }
           >
             <Route path="/Admin_dashboard" element={<MainDashboard />} />
+            <Route path="/EmailReport" element={<AdminEmailReport />} />
             <Route path="/rewards" element={<RewardPage />} />
             <Route path="/attendanceReport" element={<AttendanceReport />} />
             <Route path="/newbies" element={<NewMembersHub />} />
