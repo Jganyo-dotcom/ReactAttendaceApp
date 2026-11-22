@@ -260,61 +260,67 @@ main.dashboard-grid-container h2 {
   align-items: center;
   gap: 10px;
   margin: 0;
+  cursor: pointer;
 }
 
 .toggle-item {
   margin: 0;
 }
 
-.switch {
+.form-card .switch {
   position: relative;
   display: inline-block;
-  width: 42px;
-  height: 22px;
+  width: 44px;
+  height: 24px;
   flex-shrink: 0;
+  box-sizing: border-box;
 }
 
-.switch input {
+.form-card .switch input {
   opacity: 0;
   width: 0;
   height: 0;
+  position: absolute;
+  margin: 0;
 }
 
-.slider {
+.form-card .switch .slider {
   position: absolute;
   cursor: pointer;
   inset: 0;
   background-color: var(--border-color);
   border: 1px solid var(--border-color);
+  box-sizing: border-box;
   transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.slider::before {
+.form-card .switch .slider::before {
   content: "";
   position: absolute;
-  height: 14px;
-  width: 14px;
+  height: 16px;
+  width: 16px;
   left: 3px;
-  bottom: 3px;
+  top: 50%;
+  transform: translateY(-50%);
   background-color: var(--text-muted);
   transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.switch input:checked + .slider {
+.form-card .switch input:checked + .slider {
   background: var(--brand-gradient);
   border-color: transparent;
 }
 
-.switch input:checked + .slider::before {
-  transform: translateX(20px);
+.form-card .switch input:checked + .slider::before {
+  transform: translate(20px, -50%);
   background-color: #ffffff;
 }
 
-.slider.round {
-  border-radius: 22px;
+.form-card .switch .slider.round {
+  border-radius: 24px;
 }
 
-.slider.round::before {
+.form-card .switch .slider.round::before {
   border-radius: 50%;
 }
 
@@ -325,7 +331,6 @@ main.dashboard-grid-container h2 {
   user-select: none;
   transition: color 0.3s var(--transition-smooth);
 }
-
 /* ==========================================================================
    6. PREMIUM INTERACTIVE NAVIGATION ACTION CONTROL 
    ========================================================================== */
