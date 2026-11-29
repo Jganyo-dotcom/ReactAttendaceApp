@@ -56,11 +56,13 @@ export default function SessionManagementPage() {
       if (!response.ok)
         throw new Error(data.message || "Failed to sync status");
       if (data.isOpened) {
-        const title = data.title
-        alert(`🎉 Success: Session ${title} is now open and taking logs.`);
+        const title = data.title;
+        const author = data.author;
+        const combined = `${title} by {author}`;
+        alert(`🎉 Success: Session ${title} by ${author}.`);
         setIsSessionActive(true);
         setSessionId(data.id);
-        setSessionName(title || "");
+        setSessionName(combined || "");
       } else {
         setIsSessionActive(false);
         setSessionId(null);
@@ -169,16 +171,13 @@ export default function SessionManagementPage() {
       "Compiling attendance reports and finalizing records...",
     );
     try {
-      const res = await fetch(
-        `${baseApi}api/close-session/${sessionId}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
+      const res = await fetch(`${baseApi}api/close-session/${sessionId}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       const data = await res.json();
 

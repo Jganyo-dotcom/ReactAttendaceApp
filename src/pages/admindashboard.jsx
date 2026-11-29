@@ -45,6 +45,7 @@ export default function MainDashboard() {
     visaLevel: "",
     contact: "",
     isNewMember: false,
+    isVisitor: false,
     hasParentInChurch: false,
   });
   const [isProcessing, setIsProcessing] = useState(false);
@@ -56,6 +57,47 @@ export default function MainDashboard() {
 
   const handleInputChange = (e) => {
     const { id, value, type, checked } = e.target;
+
+    if (type === "checkbox") {
+      if (id === "isNewMember" && checked) {
+        if (formData.isVisitor) {
+          toast(
+            "Switched to New Member: A person cannot be both a Visitor and a New Member. New Member means they are joining the church.",
+            { icon: "ℹ️" },
+          );
+        } else {
+          toast("New Member selected: This person is joining the church.", {
+            icon: "✨",
+          });
+        }
+        setFormData((prev) => ({
+          ...prev,
+          isNewMember: true,
+          isVisitor: false,
+        }));
+        return;
+      }
+
+      if (id === "isVisitor" && checked) {
+        if (formData.isNewMember) {
+          toast(
+            "Switched to Visitor: A person cannot be both a New Member and a Visitor. Visitor means they are only visiting.",
+            { icon: "ℹ️" },
+          );
+        } else {
+          toast("Visitor selected: This person is visiting the church.", {
+            icon: "👋",
+          });
+        }
+        setFormData((prev) => ({
+          ...prev,
+          isVisitor: true,
+          isNewMember: false,
+        }));
+        return;
+      }
+    }
+
     setFormData((prev) => ({
       ...prev,
       [id]: type === "checkbox" ? checked : value,
@@ -64,6 +106,14 @@ export default function MainDashboard() {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+
+    if (formData.isNewMember && formData.isVisitor) {
+      toast.error(
+        "A person cannot be both a New Member and a Visitor. Please select only one.",
+      );
+      return;
+    }
+
     setIsProcessing(true);
 
     const person = {
@@ -71,6 +121,7 @@ export default function MainDashboard() {
       department: capitalise(formData.department),
       gender: formData.gender,
       isNewMember: formData.isNewMember,
+      isVisitor: formData.isVisitor,
       hasParentInChurch: formData.hasParentInChurch,
     };
 
@@ -120,6 +171,7 @@ export default function MainDashboard() {
         visaLevel: "",
         contact: "",
         isNewMember: false,
+        isVisitor: false,
         hasParentInChurch: false,
       });
     } catch (err) {
@@ -138,25 +190,44 @@ export default function MainDashboard() {
             <h2>➕ Create Person</h2>
 
             <form onSubmit={handleFormSubmit} className="form-card">
-              {(formData.isNewMember || formData.hasParentInChurch) && (
+              {(formData.isNewMember ||
+                formData.isVisitor ||
+                formData.hasParentInChurch) && (
                 <div id="dynamicBanner" className="new-member-banner">
                   {formData.isNewMember && formData.hasParentInChurch && (
                     <span>
                       ✨ Welcome! This person is a <strong>New Member</strong>{" "}
-                      and has <strong>Parents in the Church</strong>.
+                      (joining the church) and has{" "}
+                      <strong>Parents in the Church</strong>.
                     </span>
                   )}
                   {formData.isNewMember && !formData.hasParentInChurch && (
                     <span>
                       ✨ Welcome! This person is marked as a{" "}
-                      <strong>New Member</strong>.
+                      <strong>New Member</strong> (joining the church).
                     </span>
                   )}
-                  {!formData.isNewMember && formData.hasParentInChurch && (
+                  {formData.isVisitor && formData.hasParentInChurch && (
                     <span>
-                      👨‍👩‍👧 This person has <strong>Parents in the Church</strong>.
+                      👋 Welcome! This person is a <strong>Visitor</strong>{" "}
+                      (visiting the church) and has{" "}
+                      <strong>Parents in the Church</strong>.
                     </span>
                   )}
+                  {formData.isVisitor && !formData.hasParentInChurch && (
+                    <span>
+                      👋 Welcome! This person is marked as a{" "}
+                      <strong>Visitor</strong> (visiting the church).
+                    </span>
+                  )}
+                  {!formData.isNewMember &&
+                    !formData.isVisitor &&
+                    formData.hasParentInChurch && (
+                      <span>
+                        👨‍👩‍👧 This person has{" "}
+                        <strong>Parents in the Church</strong>.
+                      </span>
+                    )}
                 </div>
               )}
 
@@ -302,6 +373,20 @@ export default function MainDashboard() {
                     <span className="slider round"></span>
                   </label>
                   <span className="toggle-label">New member?</span>
+                </div>
+
+                <div className="form-group toggle-container toggle-item">
+                  <label className="switch">
+                    <input
+                      type="checkbox"
+                      id="isVisitor"
+                      checked={formData.isVisitor}
+                      onChange={handleInputChange}
+                      disabled={isProcessing}
+                    />
+                    <span className="slider round"></span>
+                  </label>
+                  <span className="toggle-label">Visitor?</span>
                 </div>
 
                 <div className="form-group toggle-container toggle-item">

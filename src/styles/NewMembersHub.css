@@ -5,13 +5,36 @@
   --transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
   --font-stack:
     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Default (Dark) Fallback Tokens */
+  --bg-page: #05070f;
+  --bg-panel: #0b0f19;
+  --bg-panel-ambient: rgba(15, 23, 42, 0.75);
+  --bg-input: #0f172a;
+  --bg-input-accent: rgba(59, 130, 246, 0.14);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-intense: rgba(255, 255, 255, 0.18);
+  --brand-gradient: linear-gradient(135deg, #60a5fa, #3b82f6);
+  --btn-primary-text: #05070f;
+  --spinner-track: rgba(255, 255, 255, 0.08);
+  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+  --badge-bg: rgba(99, 102, 241, 0.16);
+  --badge-color: #a5b4fc;
+  --badge-border: rgba(99, 102, 241, 0.32);
+  --error-bg: rgba(239, 68, 68, 0.14);
+  --error-text: #fca5a5;
+  --error-border: rgba(239, 68, 68, 0.35);
 }
 
-/* ☀️ Light Mode Theme Layer */
-.light-theme {
+/* Light Mode Theme Layer */
+.light-theme,
+:root.light-theme {
   --bg-page: #f8fafc;
   --bg-panel: #ffffff;
-  --bg-panel-ambient: rgba(241, 245, 249, 0.8);
+  --bg-panel-ambient: #f1f5f9;
   --bg-input: #ffffff;
   --bg-input-accent: rgba(59, 130, 246, 0.08);
   --text-primary: #0f172a;
@@ -19,43 +42,41 @@
   --text-muted: #64748b;
   --border-color: #e2e8f0;
   --border-color-intense: #cbd5e1;
-  --glass-blend: rgba(255, 255, 255, 0.75);
-  --glass-blur: 24px;
   --brand-gradient: linear-gradient(135deg, #3b82f6, #2563eb);
   --btn-primary-text: #ffffff;
   --spinner-track: #e2e8f0;
-  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+  --shadow-overlay: 0 10px 25px -5px rgba(15, 23, 42, 0.1);
   --badge-bg: rgba(59, 130, 246, 0.1);
-  --badge-color: #2563eb;
-  --badge-border: rgba(59, 130, 246, 0.2);
+  --badge-color: #1d4ed8;
+  --badge-border: rgba(59, 130, 246, 0.22);
+  --error-bg: #fef2f2;
+  --error-text: #b91c1c;
+  --error-border: #fecaca;
 }
 
-/* 🌙 Dark Mode Theme Layer */
-.dark-theme {
+/* Dark Mode Theme Layer */
+.dark-theme,
+:root.dark-theme {
   --bg-page: #05070f;
   --bg-panel: #0b0f19;
-  --bg-panel-ambient: rgba(15, 23, 42, 0.6);
+  --bg-panel-ambient: rgba(15, 23, 42, 0.75);
   --bg-input: #0f172a;
-  --bg-input-accent: rgba(59, 130, 246, 0.12);
+  --bg-input-accent: rgba(59, 130, 246, 0.14);
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-color-intense: rgba(255, 255, 255, 0.16);
-  --glass-blend: rgba(11, 15, 25, 0.65);
-  --glass-blur: 24px;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-intense: rgba(255, 255, 255, 0.18);
   --brand-gradient: linear-gradient(135deg, #60a5fa, #3b82f6);
   --btn-primary-text: #05070f;
-  --spinner-track: rgba(255, 255, 255, 0.05);
-  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  --badge-bg: rgba(99, 102, 241, 0.15);
-  --badge-color: #818cf8;
-  --badge-border: rgba(99, 102, 241, 0.3);
-}
-
-/* Default Fallback Theme */
-:root:not(.light-theme) {
-  @extend .dark-theme;
+  --spinner-track: rgba(255, 255, 255, 0.08);
+  --shadow-overlay: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+  --badge-bg: rgba(99, 102, 241, 0.16);
+  --badge-color: #a5b4fc;
+  --badge-border: rgba(99, 102, 241, 0.32);
+  --error-bg: rgba(239, 68, 68, 0.14);
+  --error-text: #fca5a5;
+  --error-border: rgba(239, 68, 68, 0.35);
 }
 
 /* ==========================================================================
@@ -77,32 +98,35 @@
   background-color: var(--bg-page);
   color: var(--text-primary);
   transition:
-    background-color 0.3s var(--transition-smooth),
-    color 0.3s var(--transition-smooth);
+    background-color 0.25s var(--transition-smooth),
+    color 0.25s var(--transition-smooth);
 }
 
 /* ==========================================================================
    2. LAYOUT GRID
    ========================================================================== */
-main.grid {
+.hub-page-root main.grid {
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
   padding: 16px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
   flex-grow: 1;
+  align-items: start;
 }
 
-section {
+.hub-page-root section {
   width: 100%;
   min-width: 0;
 }
 
-.full-width-section {
+.hub-page-root .full-width-section {
   grid-column: 1 / -1;
 }
 
-section h2 {
+.hub-page-root section h2 {
   font-size: 0.85rem;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -112,10 +136,12 @@ section h2 {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-section h2 span {
+.hub-page-root section h2 span {
   color: #3b82f6;
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -124,30 +150,40 @@ section h2 span {
 .page-navigation-group {
   padding: 14px 16px;
   background: var(--bg-panel);
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: all 0.3s var(--transition-smooth);
+  gap: 10px;
+  transition:
+    background-color 0.25s var(--transition-smooth),
+    border-color 0.25s var(--transition-smooth);
 }
 
 .page-selector {
   width: 100%;
-  padding: 10px 14px;
-  border-radius: 6px;
+  padding: 10px 38px 10px 14px;
+  border-radius: 8px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color-intense);
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-weight: 500;
   outline: none;
+  cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 16px;
-  transition: border-color 0.2s var(--transition-smooth);
+  transition:
+    border-color 0.2s var(--transition-smooth),
+    background-color 0.25s var(--transition-smooth);
+}
+
+.page-selector:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 /* ==========================================================================
@@ -156,9 +192,11 @@ section h2 span {
 .form-card {
   padding: 18px;
   background: var(--bg-panel);
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-color);
-  transition: all 0.3s var(--transition-smooth);
+  transition:
+    background-color 0.25s var(--transition-smooth),
+    border-color 0.25s var(--transition-smooth);
 }
 
 .search-controls {
@@ -169,41 +207,49 @@ section h2 span {
 
 .radio-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  -webkit-overflow-scrolling: touch;
 }
 
 .radio-label {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
   cursor: pointer;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
   white-space: nowrap;
   background: var(--bg-input);
   transition: all 0.2s var(--transition-smooth);
 }
 
+.radio-label:hover {
+  border-color: var(--border-color-intense);
+}
+
 .radio-label.is-selected {
   border-color: #3b82f6;
   background-color: var(--bg-input-accent);
   color: #3b82f6;
+  font-weight: 600;
 }
 
 .radio-label input[type="radio"] {
   accent-color: #3b82f6;
   width: 15px;
   height: 15px;
+  cursor: pointer;
 }
 
 .dynamic-input-container {
+  width: 100%;
+}
+
+.form-group {
   width: 100%;
 }
 
@@ -212,55 +258,91 @@ section h2 span {
   padding: 11px 14px;
   background-color: var(--bg-input);
   border: 1px solid var(--border-color-intense);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 14px;
   color: var(--text-primary);
   outline: none;
   transition:
     border-color 0.2s var(--transition-smooth),
-    box-shadow 0.2s var(--transition-smooth);
+    box-shadow 0.2s var(--transition-smooth),
+    background-color 0.25s var(--transition-smooth);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
 }
 
 .form-group input:focus {
   border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
 }
 
 .btn-primary {
   background: var(--brand-gradient);
   color: var(--btn-primary-text);
   border: none;
-  padding: 12px;
-  border-radius: 6px;
+  padding: 12px 16px;
+  border-radius: 8px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   width: 100%;
   text-align: center;
-  box-shadow: 0 1px 2px rgba(59, 130, 246, 0.05);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
   transition:
-    background-color 0.2s var(--transition-smooth),
-    filter 0.2s var(--transition-smooth);
+    transform 0.15s var(--transition-smooth),
+    filter 0.2s var(--transition-smooth),
+    opacity 0.2s var(--transition-smooth);
 }
 
-.btn-primary:hover {
-  filter: brightness(1.08);
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.field-error-text {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
 }
 
 /* ==========================================================================
-   5. DATA RESULTS TABLE
+   5. DATA RESULTS TABLE (DESKTOP & TABLET)
+   ========================================================================== */
+/* ==========================================================================
+   5. DATA RESULTS TABLE (DESKTOP & TABLET)
    ========================================================================== */
 .results-table-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background: var(--bg-panel);
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-color);
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
-  transition: all 0.3s var(--transition-smooth);
+  transition:
+    background-color 0.25s var(--transition-smooth),
+    border-color 0.25s var(--transition-smooth);
 }
 
 .results-table-card table {
   width: 100%;
+  min-width: 720px; /* Scrolls horizontally inside the card instead of shifting the page */
   border-collapse: collapse;
   text-align: left;
   font-family: inherit;
@@ -274,16 +356,20 @@ section h2 span {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  padding: 12px 16px;
-  border-bottom: 2px solid var(--border-color);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
 }
 
 .results-table-card tbody td {
-  padding: 12px 16px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--border-color);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
+  vertical-align: middle;
+  max-width: 220px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .results-table-card tbody tr:last-child td {
@@ -297,31 +383,36 @@ section h2 span {
 
 .badge-dept {
   display: inline-block;
+  max-width: 180px;
   padding: 4px 10px;
-  border-radius: 12px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: var(--badge-bg);
   color: var(--badge-color);
   border: 1px solid var(--badge-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
 }
 
 .empty-state-cell {
-  text-align: center;
-  color: var(--text-muted);
-  padding: 24px 16px !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  padding: 28px 16px !important;
+  font-size: 0.9rem;
+  max-width: none !important;
 }
-
 /* ==========================================================================
    6. LOADING OVERLAY
    ========================================================================== */
 .loader-overlay-fixed {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(5, 7, 15, 0.55);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -341,7 +432,7 @@ section h2 span {
 .loader-container {
   background: var(--bg-panel);
   border: 1px solid var(--border-color);
-  padding: 24px;
+  padding: 24px 28px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -372,11 +463,11 @@ section h2 span {
 }
 
 /* ==========================================================================
-   7. WIDESCREEN & DESKTOP STYLING (Min-width: 768px)
+   7. DESKTOP & TABLET LAYOUT (Min-width: 1024px)
    ========================================================================== */
-@media (min-width: 768px) {
-  main.grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (min-width: 1024px) {
+  .hub-page-root main.grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 24px;
     gap: 24px;
   }
@@ -388,19 +479,26 @@ section h2 span {
   }
 
   .page-selector {
-    max-width: 300px;
+    max-width: 320px;
   }
 }
 
 /* ==========================================================================
-   📱 MOBILE STACKING CARDS (Max-width: 768px)
+   8. MOBILE STACKING CARDS (Max-width: 767px)
    ========================================================================== */
-@media screen and (max-width: 768px) {
+/* ==========================================================================
+   8. MOBILE STACKING CARDS (Max-width: 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .hub-page-root {
+    overflow-x: clip;
+  }
+
   .results-table-card {
     background: transparent;
     border: none;
     box-shadow: none;
-    overflow-x: visible;
+    overflow: visible;
   }
 
   .results-table-card table,
@@ -410,55 +508,75 @@ section h2 span {
   .results-table-card td,
   .results-table-card tr {
     display: block;
+    width: 100%;
+    min-width: 0;
   }
 
-  /* Hide headers visually */
   .results-table-card thead {
     position: absolute;
-    top: -9999px;
-    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
-  /* Style each row as an isolated mobile card */
   .results-table-card tbody tr {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     margin-bottom: 12px;
-    padding: 12px 16px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 10px 14px;
+    box-shadow: var(--shadow-overlay);
+    max-width: 100%;
   }
 
-  /* Key-value row layout */
+  .results-table-card tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .results-table-card tbody tr:hover {
+    background-color: var(--bg-panel);
+  }
+
   .results-table-card tbody td {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 8px 0;
+    gap: 12px;
+    padding: 9px 0;
     border-bottom: 1px solid var(--border-color);
     text-align: right;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .results-table-card tbody td:last-child {
     border-bottom: none;
   }
 
-  /* Render content from React data-label attribute */
   .results-table-card tbody td::before {
     content: attr(data-label);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 600;
     text-transform: uppercase;
     color: var(--text-muted);
-    letter-spacing: 0.5px;
-    margin-right: 12px;
+    letter-spacing: 0.4px;
     text-align: left;
+    flex-shrink: 0;
   }
 
-  /* Ensure empty state cell centers cleanly without labels */
+  .badge-dept {
+    max-width: 60%;
+  }
+
   .results-table-card tbody td.empty-state-cell {
     display: block;
-    text-align: center;
+    text-align: center !important;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 24px 16px !important;
   }
 
   .results-table-card tbody td.empty-state-cell::before {
