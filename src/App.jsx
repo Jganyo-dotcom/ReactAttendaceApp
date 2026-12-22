@@ -9,6 +9,7 @@ import {
   Outlet,
 } from "react-router-dom";
 import AuthPage from "./pages/auth";
+import BulkMessage from "./pages/BulkMessage";
 import ResetPassword from "./pages/ResetPassword";
 import MainDashboard from "./pages/admindashboard";
 import ResponsiveMenu from "./components/ResponsiveMenu";
@@ -32,6 +33,7 @@ import PasskeyManager from "./pages/PasskeyManager";
 import AdminEmailReport from "./pages/AdminEmailReport";
 import "./App.css";
 import { baseApi } from "./utils/shared";
+import BulkMessagesAdmin from "./pages/BulkMessagesAdmin";
 
 function ProtectedLayout({
   isAuthenticated,
@@ -103,6 +105,8 @@ function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
             passkey: "/PasskeyManager",
             aboutPage: "/about",
             dataM: "/EmailReport",
+            communication: "/communication",
+            Approvecommunication:"/Approvecommunication"
           };
 
           if (routeMap[targetPath]) {
@@ -215,7 +219,7 @@ function DashboardLayout({ children, onSignOut, isDarkMode, toggleTheme }) {
             left: 0,
             width: "100vw",
             height: "100vh",
-            backgroundColor: "rgba(0, 0, 0, 0.85)",
+            backgroundColor: "rgba(15, 10, 10, 0.85)",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
@@ -403,6 +407,8 @@ export default function App() {
               element={<SessionManagementPage />}
             />
             <Route path="/PasskeyManager" element={<PasskeyManager />} />
+            <Route path="/communication" element={<BulkMessage />} />
+            <Route path="/Approvecommunication" element={<BulkMessagesAdmin />} />
             <Route path="/AbsentPeople" element={<AbsentPeople />} />
             <Route
               path="/attendanceScanner"

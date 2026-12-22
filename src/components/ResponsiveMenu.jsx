@@ -107,6 +107,19 @@ export default function ResponsiveMenu({
                   ⏳ Manage Data
                 </button>
                 <button
+                  onClick={() => onNavigate("communication")}
+                  className="btn-secondary"
+                >
+                  💬 Communication
+                </button>
+                <button
+                  onClick={() => onNavigate("Approvecommunication")}
+                  className="btn-secondary"
+                >
+                  ✅ Approvals
+                </button>
+
+                <button
                   onClick={() => onNavigate("peoplePage")}
                   className="btn-secondary"
                 >
